@@ -908,8 +908,8 @@ client is what you type into. Each page says whether it is in this fleet or an a
             fleet_html = f"""
 <div class="aside-block">
   <div class="k">In this fleet</div>
-  <p class="small dim">{len(es)} of {len(ENTRIES)} entries, {len(fleet['rigs'])}
-  rig{'s' if len(fleet['rigs']) > 1 else ''}.</p>
+  <p class="small dim">{('all ' + str(len(es))) if len(es) == len(ENTRIES) else f"{len(es)} of {len(ENTRIES)}"}
+  entries, {len(fleet['rigs'])} rig{'s' if len(fleet['rigs']) > 1 else ''}.</p>
   <ul class="aside-list">{sample}{more}</ul>
 </div>"""
 

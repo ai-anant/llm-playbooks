@@ -49,6 +49,13 @@ Cards were written when the PR was opened; several have merged since. `tools/ref
 `site/data/prs.json`, and the site reports state, merge date and diff size from it. Impact text still
 comes from the card that measured it, because the API has no idea what the change bought.
 
+## Copy voice: field notes, not marketing — settled
+
+Site copy follows `knowledge/` plus the build gate: first person, British spelling, no em dashes, no
+manufactured contrasts (`build.py` fails on a banned phrase list, on an em dash in authored copy, and
+on a page exceeding its prose word budget). The first draft of this site broke that rule and read like
+a product page; the gate exists so the next edit cannot drift back.
+
 ## Benchmarks: dash, never interpolate — settled
 
 28 of 81 entries have llama-bench rows. The other 53 render as "—" with a note that the entry was
