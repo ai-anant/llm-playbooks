@@ -415,18 +415,33 @@ sent upstream — measurements are from the card that produced them.</p>
 def build_models_index() -> dict:
     groups = [
         ("rig", "Rig", [(r["slug"], RIG_SHORT.get(r["slug"], r["name"])) for r in RIGS]),
-        ("eng", "Engine", [("llamacpp", "llama.cpp"), ("vllm", "vLLM"), ("mlx", "MLX"), ("other", "other")]),
+        ("eng", "Engine", [("llamacpp", "llama.cpp"), ("vllm", "vLLM"), ("mlx", "MLX"),
+                            ("applefm", "Apple FM"), ("other", "other")]),
         ("feat", "Capability", [("vision", "Vision"), ("moe", "MoE"), ("mtp", "MTP"),
                                 ("thinking", "Reasoning"), ("uncensored", "Uncensored"),
                                 ("image", "Image gen")]),
         ("q", "Quant", [("Q8", "Q8"), ("BF16", "BF16/FP16"), ("Q6", "Q6"), ("Q4", "Q4"),
                         ("Q2", "Q2"), ("IQ3", "IQ3"), ("IQ2", "IQ2"), ("IQ1", "IQ1"),
-                        ("GPTQ", "GPTQ"), ("NVFP4", "NVFP4")]),
-        ("size", "Scale", [("small", "≤9B"), ("mid", "10–30B"), ("large", "31–70B"), ("xl", "70B+")]),
-        ("ctx", "Context", [("short", "≤32k"), ("long", "33–131k"), ("huge", "131k+")]),
+                        ("IQ4", "IQ4"), ("GPTQ", "GPTQ"), ("NVFP4", "NVFP4"), ("MLX", "MLX"),
+                        ("other", "unlisted"), ("unknown", "unknown")]),
+        ("size", "Scale", [("small", "≤9B"), ("mid", "10–30B"), ("large", "31–70B"),
+                           ("xl", "70B+"), ("unknown", "unstated")]),
+        ("ctx", "Context", [("short", "≤32k"), ("long", "33–131k"), ("huge", "131k+"),
+                            ("unknown", "unstated")]),
     ]
+    alive = set()
+    for e in ENTRIES:
+        alive.add(("rig", e["rig"]))
+        alive.add(("eng", e["engine_family"]))
+        alive.add(("q", e["quant_family"]))
+        alive.add(("size", e["size"].replace("size-", "")))
+        alive.add(("ctx", e["ctx_class"].replace("ctx-", "")))
+        for f in e["features"]:
+            alive.add(("feat", f))
+
     chips_html = ""
     for group, label, values in groups:
+        values = [(v, t) for v, t in values if (group, v) in alive]
         chips = "".join(
             f'<button class="chip" data-group="{group}" data-value="{esc(v)}" aria-pressed="false">'
             f'{esc(text)}<span class="n"></span></button>'
@@ -448,8 +463,8 @@ def build_models_index() -> dict:
         rows.append(f"""<tr data-entry data-tags="{esc(data_tags)}" data-search="{esc(search_blob)}">
 <td class="name" data-val="{esc(e['display'])}"><a href="{model_url(e)}">{esc(e['display'])}</a>
   <div class="tag-row">{tag_pills(e['tags'])}</div></td>
-<td class="mono">{esc(short_rig(e))}</td>
-<td class="mono">{esc(engine_label(e))}</td>
+<td class="mono nowrap">{esc(short_rig(e))}</td>
+<td class="mono nowrap">{esc(engine_label(e))}</td>
 <td class="mono">{esc(e['quant'].split(',')[0].split(' (')[0])}</td>
 <td class="num" data-val="{e['context'] or ''}">{num(e['context']) if e['context'] else '—'}</td>
 {cell(bench_of(e, 'pp_9k'))}

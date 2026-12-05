@@ -205,10 +205,14 @@ QUANT_PATTERNS = [
 
 def quant_family(quant: str) -> str:
     q = (quant or "").lower()
+    if not q:
+        return "unknown"
+    best = None
     for name, pat in QUANT_PATTERNS:
-        if re.search(pat, q):
-            return name
-    return "other" if q else "unknown"
+        m = re.search(pat, q)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else "other"
 
 
 FEATURES = [
