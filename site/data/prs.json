@@ -1,0 +1,209 @@
+[
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 32486,
+  "title": "sycl : F16-KV and re-tiled Q8_0 decode arms for fattn-dpas on Xe2",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/32486",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "created_at": "2026-11-17T16:56:42Z",
+  "additions": 287,
+  "deletions": 26,
+  "changed_files": 4,
+  "labels": [
+   "documentation",
+   "ggml",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 30976,
+  "title": "sycl : vectorize reordered-layout dequantization stores (Q4_0, K-quants, IQ3, MXFP4)",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/30976",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-10-29T05:57:53Z",
+  "created_at": "2026-10-22T12:17:34Z",
+  "additions": 129,
+  "deletions": 88,
+  "changed_files": 3,
+  "labels": [
+   "ggml",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 30728,
+  "title": "Metal gqa vec decode",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/30728",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "created_at": "2026-10-17T16:29:55Z",
+  "additions": 94,
+  "deletions": 19,
+  "changed_files": 5,
+  "labels": [
+   "testing",
+   "ggml",
+   "Apple Metal"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 30606,
+  "title": "sycl: route BMG D=256 single-query decode to the FA vector kernel",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/30606",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-11-26T23:47:39Z",
+  "created_at": "2026-10-15T14:46:42Z",
+  "additions": 41,
+  "deletions": 7,
+  "changed_files": 5,
+  "labels": [
+   "documentation",
+   "testing",
+   "ggml",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 30604,
+  "title": "Sycl iq3 crash fix",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/30604",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-10-21T05:04:14Z",
+  "created_at": "2026-10-15T14:16:17Z",
+  "additions": 154,
+  "deletions": 25,
+  "changed_files": 7,
+  "labels": [
+   "testing",
+   "ggml",
+   "merge ready",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 29171,
+  "title": "sycl: accelerate GLM MLA prefill with MKL flash attention",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/29171",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-10-07T07:24:08Z",
+  "created_at": "2026-09-20T07:40:26Z",
+  "additions": 21,
+  "deletions": 12,
+  "changed_files": 2,
+  "labels": [
+   "testing",
+   "ggml",
+   "merge ready",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 29107,
+  "title": "sycl: IQ3 code reorder",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/29107",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-10-14T16:41:24Z",
+  "created_at": "2026-09-18T21:35:09Z",
+  "additions": 566,
+  "deletions": 70,
+  "changed_files": 7,
+  "labels": [
+   "testing",
+   "ggml",
+   "merge ready",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 28931,
+  "title": "sycl: extend MMVQ GLU fusion to mixed quant types; add rms_norm+scale and ssm_conv+silu fusions",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/28931",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-09-23T05:18:18Z",
+  "created_at": "2026-09-15T06:23:51Z",
+  "additions": 375,
+  "deletions": 6,
+  "changed_files": 6,
+  "labels": [
+   "ggml",
+   "merge ready",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "number": 28918,
+  "title": "sycl : coalesce MKL-FA softmax loads instead of one work-item per row",
+  "url": "https://github.com/ggml-org/llama.cpp/pull/28918",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-09-21T08:07:05Z",
+  "created_at": "2026-09-14T22:25:17Z",
+  "additions": 41,
+  "deletions": 36,
+  "changed_files": 1,
+  "labels": [
+   "ggml",
+   "merge ready",
+   "SYCL"
+  ]
+ },
+ {
+  "repo": "mostlygeek/llama-swap",
+  "number": 1159,
+  "title": "perf: implement the sysfs GPU stats provider",
+  "url": "https://github.com/mostlygeek/llama-swap/pull/1159",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "created_at": "2026-09-22T20:49:35Z",
+  "additions": 1316,
+  "deletions": 3,
+  "changed_files": 3,
+  "labels": []
+ },
+ {
+  "repo": "mostlygeek/llama-swap",
+  "number": 1158,
+  "title": "Hardware Detection",
+  "url": "https://github.com/mostlygeek/llama-swap/pull/1158",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-09-27T05:43:04Z",
+  "created_at": "2026-09-22T20:46:39Z",
+  "additions": 723,
+  "deletions": 8,
+  "changed_files": 10,
+  "labels": []
+ },
+ {
+  "repo": "mostlygeek/llama-swap",
+  "number": 1082,
+  "title": "Hwdetect fix",
+  "url": "https://github.com/mostlygeek/llama-swap/pull/1082",
+  "state": "closed",
+  "merged": false,
+  "merged_at": null,
+  "created_at": "2026-09-02T15:38:35Z",
+  "additions": 29728,
+  "deletions": 26698,
+  "changed_files": 544,
+  "labels": []
+ }
+]
