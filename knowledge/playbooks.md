@@ -9,6 +9,8 @@ These are the rules the catalogue follows. They are not universal truths about l
 are the choices that survived running three rigs for months, stated so the next entry looks like the
 last one.
 
+[TOC]
+
 ## Every entry follows the same shape
 
 An entry is one llama-swap stanza plus a card. The stanza carries only what the gateway needs:

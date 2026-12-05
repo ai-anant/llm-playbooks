@@ -9,6 +9,8 @@ A card is only useful if you can trust its numbers and reproduce its config. Tha
 what gets published about local inference: vendor tok/s slides, single-run laptop benchmarks, and
 "it feels fast" notes. What follows is the discipline behind these entries.
 
+[TOC]
+
 ## Provenance
 
 - **Configs are the deployed files.** Each `cards/*/models/*.md` stanza is copied from the live
