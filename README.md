@@ -5,7 +5,7 @@ rig, plus OS-level customizations, a flag reference and a measurement method tha
 number came from.
 
 **The site is the readable version of this repository:**
-https://ai-anant.github.io/llm-playbooks/ — catalogue, benchmarks, flag reference, upstream work.
+https://ai-anant.github.io/llm-playbooks/: catalogue, benchmarks, flag reference, upstream work.
 
 ## Structure
 
@@ -15,7 +15,7 @@ https://ai-anant.github.io/llm-playbooks/ — catalogue, benchmarks, flag refere
 | `knowledge/` | Prose that both GitHub and the site render: `tools/` (one page per engine, gateway, client), `method.md` (how numbers were taken), `playbooks.md` (the conventions entries follow). |
 | `site/` | The static-site generator: `build.py` parses `cards/` into data, renders pages into `site/public/`, then audits the result. Templates in `site/templates/`, CSS/JS in `site/static/`. |
 | `tools/` | `refresh_prs.py` (snapshot upstream PR state from the GitHub API), `publish.sh` (build + push to `gh-pages`). |
-| `notes/` | The brief, the decision log and the deploy runbook — why the site is shaped the way it is. |
+| `notes/` | The brief, the decision log and the deploy runbook. It records why the site is shaped this way. |
 
 ## Model file anatomy
 

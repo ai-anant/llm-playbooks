@@ -334,18 +334,18 @@ def build_home() -> dict:
         for v, l in stats)
 
     sections = [
-        ("/models/", "Catalogue", "Every deployed entry: model, quant, context, KV policy, "
-         "measured tg/pp, and the exact flags it ran with.", f"{len(ENTRIES)} entries"),
-        ("/benchmarks/", "Benchmarks", "Prompt-processing and token-generation rows per rig, "
-         "side by side, with the caveats that make them comparable.", f"{len(MEASURED)} measured entries"),
-        ("/flags/", "Flag reference", "The llama.cpp and vLLM flags these servers actually pass, "
-         "with the values used and what each one buys.", f"{len(FLAG_USE)} flags"),
-        ("/rigs/", "Hardware", "One page per rig: backend, VRAM, gateway settings, macros, roster.",
+        ("/models/", "Catalogue", "Every deployed entry: model, quant, context and the flags it runs.",
+         f"{len(ENTRIES)} entries"),
+        ("/benchmarks/", "Benchmarks", "pp and tg per rig, shallow and near the context limit.",
+         f"{len(MEASURED)} measured entries"),
+        ("/flags/", "Flag reference", "Flags from real stanzas, with the values used.",
+         f"{len(FLAG_USE)} flags"),
+        ("/rigs/", "Hardware", "Backend, VRAM, gateway settings, macros and roster.",
          f"{len(RIGS)} rigs"),
-        ("/tools/", "Stack", "The engines, gateways and clients around the models — what each is for "
-         "and where it appears here.", f"{len(TOOLS)} tools"),
-        ("/improvements/", "Upstream work", "Fixes and speedups found while running these deployments, "
-         "sent upstream to llama.cpp and llama-swap.", f"{len(PRS)} PRs"),
+        ("/tools/", "Stack", "Engines, gateway and clients around the models.",
+         f"{len(TOOLS)} tools"),
+        ("/improvements/", "Upstream work", "Fixes found here, with the numbers behind them.",
+         f"{len(PRS)} PRs"),
     ]
     cards_html = "".join(
         f'<a class="card" href="{u(href)}"><span class="kicker">{i:02d} · {esc(c)}</span>'
@@ -355,19 +355,17 @@ def build_home() -> dict:
     pr_html = "".join(
         f'<div class="pr"><div class="pr-top"><span class="repo">{esc(p["repo"])}</span>'
         f'<a class="num" href="{esc(p["url"])}" rel="noopener">#{p["number"]}</a>'
-        f'<h3>{esc(p["title"])}</h3>{pill("merged", "ok") if p["merged"] else pill("open", "open")}</div>'
-        f'<p class="pr-impact">{esc(IMPACT.get((p["repo"], p["number"]), ""))}</p></div>'
+        f'<h3>{esc(p["title"])}</h3>{pill("merged", "ok") if p["merged"] else pill("open", "open")}</div></div>'
         for p in MERGED[:3])
 
     content = f"""
 <section class="hero">
-  <span class="eyebrow">self-hosted inference · measured, not marketed</span>
-  <h1>Every config that actually ran, and the numbers it produced.</h1>
-  <p class="lede">Three rigs. {len(ENTRIES)} deployed model entries. One file per entry, holding the
-  llama-swap stanza, every engine flag, the KV-cache policy and the llama-bench row — so a model
-  you can run is a thing you can copy, not a thing you have to rediscover.</p>
+  <span class="eyebrow">field notes · local inference</span>
+  <h1>Configs and numbers from three rigs.</h1>
+  <p class="lede">I run llama.cpp, vLLM and MLX behind llama-swap on three machines. Every entry here
+  is the stanza I deploy, the flags it passes, and the llama-bench row it produced.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="{u('/models/')}">Browse the catalogue →</a>
+    <a class="btn btn-primary" href="{u('/models/')}">Browse the entries →</a>
     <a class="btn" href="{u('/benchmarks/')}">Read the benchmarks</a>
     <a class="btn" href="{REPO_URL}" rel="noopener">Source on GitHub ↗</a>
   </div>
@@ -379,33 +377,17 @@ def build_home() -> dict:
 <div class="grid grid-3">{cards_html}</div>
 
 <div class="note">
-  <p><strong>Two numbers do most of the work.</strong> <code>pp</code> is prompt processing — how fast
-  the server swallows the prompt and builds the KV cache, in tokens/sec; it decides how long a long
-  document takes to become answerable. <code>tg</code> is token generation — decode speed, the rate
-  the answer streams. Both are reported at a stated context depth, because on a static-KV backend
-  neither is constant: <code>tg @9k</code> is a shallow read, <code>tg @max</code> is a walk to the
-  end of the configured window.</p>
+  <p><code>pp</code> is prompt processing, <code>tg</code> is decode. Both depend on how full the
+  cache is, so every row states a depth. <a href="{u('/method/')}">Method</a>.</p>
 </div>
 
-<h2>Recent upstream work</h2>
-<p>Every entry here is a deployment, and deployments find bugs. These came back from the rigs and were
-sent upstream — measurements are from the card that produced them.</p>
+<h2>Upstream</h2>
+<p>Deployments find bugs. These went upstream, and the numbers are from the card that found them.</p>
 {pr_html}
-<p class="small"><a href="{u('/improvements/')}">All {len(PRS)} PRs, with impact →</a></p>
+<p class="small"><a href="{u('/improvements/')}">All {len(PRS)} PRs →</a></p>
 
-<h2>How to use this</h2>
-<div class="grid grid-3">
-  <div class="card"><span class="kicker">01</span><h3>Pick the hardware</h3>
-    <p>Start at <a href="{u('/rigs/')}">Rigs</a>. The GPU sets the ceiling — VRAM decides context,
-    quant and whether an MoE has to spill experts to CPU.</p></div>
-  <div class="card"><span class="kicker">02</span><h3>Filter by what you need</h3>
-    <p>Vision, MoE, reasoning, uncensored, context length, quant family. The
-    <a href="{u('/models/')}">catalogue</a> filters on properties the entry actually has, not on
-    marketing tags.</p></div>
-  <div class="card"><span class="kicker">03</span><h3>Copy the entry</h3>
-    <p>Each model page carries the exact llama-swap stanza and flag table. Change the paths, keep the
-    shape. <a href="{u('/playbooks/')}">Playbooks</a> explains the conventions.</p></div>
-</div>
+<p class="small dim">Reading order if you are new: <a href="{u('/method/')}">method</a>, then
+<a href="{u('/playbooks/')}">playbooks</a>, then whichever rig matches your card.</p>
 """
     return page("index.html", "llm-playbooks · self-hosted LLM configs, measured",
                 "Deployed llama-swap configs for llama.cpp, vLLM and MLX across three rigs, with the flags, "
@@ -458,7 +440,7 @@ def build_models_index() -> dict:
                                 e["params"], e["type"], short_rig(e)]).lower()
 
         def cell(v, cls=""):
-            return f'<td class="num {cls}" data-val="{v if v is not None else ""}">{num(v) if v is not None else "—"}</td>'
+            return f'<td class="num {cls}" data-val="{v if v is not None else ""}">{num(v) if v is not None else "–"}</td>'
 
         rows.append(f"""<tr data-entry data-tags="{esc(data_tags)}" data-search="{esc(search_blob)}">
 <td class="name" data-val="{esc(e['display'])}"><a href="{model_url(e)}">{esc(e['display'])}</a>
@@ -466,17 +448,17 @@ def build_models_index() -> dict:
 <td class="mono nowrap">{esc(short_rig(e))}</td>
 <td class="mono nowrap">{esc(engine_label(e))}</td>
 <td class="mono">{esc(e['quant'].split(',')[0].split(' (')[0])}</td>
-<td class="num" data-val="{e['context'] or ''}">{num(e['context']) if e['context'] else '—'}</td>
+<td class="num" data-val="{e['context'] or ''}">{num(e['context']) if e['context'] else '–'}</td>
 {cell(bench_of(e, 'pp_9k'))}
 {cell(bench_of(e, 'tg_9k'), 'tg')}
 </tr>""")
 
     content = f"""
 <span class="eyebrow">catalogue</span>
-<h1>Model entries</h1>
-<p class="lede">One row per deployed llama-swap entry. The same weights appear more than once when a
-different quant, KV dtype or context size was the point — compare the rows rather than the names.
-Entries without <code>pp</code>/<code>tg</code> numbers were served but never benched.</p>
+<h1>Entries</h1>
+<p class="lede">One row per deployed llama-swap entry. The same weights appear more than once when
+quant, KV dtype or context was the point, so compare rows, not names. A dash means it was never
+benched.</p>
 
 <div class="filters">
   <div class="filter-row">
@@ -503,13 +485,6 @@ Entries without <code>pp</code>/<code>tg</code> numbers were served but never be
 <p class="empty" data-empty hidden>No entry matches those filters. Drop one.</p>
 </div>
 
-<div class="note">
-  <p><code>pp @9k</code> and <code>tg @9k</code> are the shallow llama-bench rows at a ~9k prompt.
-  They are the right column to sort by when you want to know what a model feels like on a chat turn;
-  they are the wrong column to quote for a 200k-token retrieval job — use
-  <a href="{u('/benchmarks/')}">the full benchmark tables</a>, which keep <code>@max</code> next to
-  <code>@9k</code>.</p>
-</div>
 """
     return page("models/index.html", "Model catalogue · llm-playbooks",
                 f"{len(ENTRIES)} deployed model entries across three rigs, filterable by rig, engine, "
@@ -540,9 +515,8 @@ def build_model_pages() -> list[dict]:
                           f'<p class="small dim">llama-bench rows from the card'
                           f'{" · " + e["measured_note"] if e["measured_note"] else ""}.</p>')
         else:
-            bench_html = ('<h2>Measured</h2><div class="note"><p>No llama-bench row is recorded for '
-                          'this entry. It is deployed and serving; it was simply never benched — the '
-                          'absence is not a performance claim.</p></div>')
+            bench_html = ('<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. '
+                          'It is deployed, not benched.</p>')
 
         specs = [
             ("Parameters", e["params"] or "not recorded"),
@@ -596,8 +570,7 @@ def build_model_pages() -> list[dict]:
 {bench_html}
 
 <h2>Flags in this entry</h2>
-<p>The deployed invocation, flag by flag. Values are what the gateway passes on this rig — the
-<code>${{PORT}}</code> and path macros resolve at start.</p>
+<p>The invocation as deployed. <code>${{PORT}}</code> and path macros resolve at start.</p>
 <div class="table-wrap">
 <table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
 <tbody>{flags_rows}</tbody></table>
@@ -615,7 +588,7 @@ def build_model_pages() -> list[dict]:
 {(" · weights: <a href='%s' rel='noopener'>%s</a>" % (esc(e['source']), esc(e['source']))) if e['source'] else ""}</p>
 """
         out.append(page(f"models/{e['rig']}/{e['slug']}/index.html", f"{e['display']} · llm-playbooks",
-                        f"{e['display']} on {short_rig(e)}: {e['quant']}, {e['context'] or '—'} context, "
+                        f"{e['display']} on {short_rig(e)}: {e['quant']}, {e['context'] or '–'} context, "
                         f"{engine_label(e)} flags and llama-bench numbers.",
                         content, nav_key="/models/"))
     return out
@@ -636,16 +609,14 @@ def build_rigs() -> list[dict]:
     content = f"""
 <span class="eyebrow">hardware</span>
 <h1>Rigs</h1>
-<p class="lede">Three machines carry every entry in the catalogue: an Intel Arc Pro B70 on SYCL, an
-NVIDIA RTX PRO 5000 on CUDA, and an Apple M4 Max on Metal and MLX. Each page carries the card's
-backend, VRAM, gateway settings and macros, roster, and the upstream work it produced.</p>
+<p class="lede">Three machines carry every entry: an Intel Arc Pro B70 on SYCL, an RTX PRO 5000 on
+CUDA, and an M4 Max on Metal and MLX. Each page has backend, VRAM, gateway settings, roster and the
+upstream work it produced.</p>
 
 <div class="grid grid-3">{cards_html}</div>
 
 <div class="note acc">
-  <p><strong>Numbers do not cross rigs.</strong> A 27B at Q4 on 32 GB of SYCL is not the same
-  proposition as the same model at Q8 on 48 GB of CUDA. Compare rows inside a rig; compare
-  <em>ratios</em> between rigs.</p>
+  <p>Numbers do not cross rigs. Compare rows inside one, ratios between two.</p>
 </div>
 """
     out.append(page("rigs/index.html", "Rigs · llm-playbooks",
@@ -675,9 +646,9 @@ backend, VRAM, gateway settings and macros, roster, and the upstream work it pro
             f'<tr><td class="name" data-val="{esc(e["display"])}"><a href="{model_url(e)}">{esc(e["display"])}</a></td>'
             f'<td class="mono">{esc(engine_label(e))}</td>'
             f'<td class="mono">{esc(e["quant"].split(", ")[0])}</td>'
-            f'<td class="num">{num(e["context"]) if e["context"] else "—"}</td>'
-            f'<td class="num" data-val="{bench_of(e,"pp_9k") or ""}">{num(bench_of(e,"pp_9k")) or "—"}</td>'
-            f'<td class="num" data-val="{bench_of(e,"tg_9k") or ""}">{num(bench_of(e,"tg_9k")) or "—"}</td></tr>'
+            f'<td class="num">{num(e["context"]) if e["context"] else "–"}</td>'
+            f'<td class="num" data-val="{bench_of(e,"pp_9k") or ""}">{num(bench_of(e,"pp_9k")) or "–"}</td>'
+            f'<td class="num" data-val="{bench_of(e,"tg_9k") or ""}">{num(bench_of(e,"tg_9k")) or "–"}</td></tr>'
             for e in sorted(es, key=lambda x: -(x["bench"].get("tg_9k") or -1)))
 
         pr_html = ""
@@ -745,11 +716,11 @@ def build_benchmarks() -> dict:
             rows += f"""<tr>
 <td class="name" data-val="{esc(e['display'])}"><a href="{model_url(e)}">{esc(e['display'])}</a></td>
 <td class="mono">{esc(e['quant'].split(',')[0].split(' (')[0])}</td>
-<td class="num">{num(e['context']) if e['context'] else '—'}</td>
-<td class="num" data-val="{b.get('pp_9k','')}">{num(b.get('pp_9k')) or '—'}</td>
-<td class="num" data-val="{b.get('pp_max','')}">{num(b.get('pp_max')) or '—'} <span class="dim small">{esc(b.get('pp_max_ctx',''))}</span></td>
-<td class="num" data-val="{b.get('tg_9k','')}">{num(b.get('tg_9k')) or '—'}</td>
-<td class="num" data-val="{b.get('tg_max','')}">{num(b.get('tg_max')) or '—'}</td>
+<td class="num">{num(e['context']) if e['context'] else '–'}</td>
+<td class="num" data-val="{b.get('pp_9k','')}">{num(b.get('pp_9k')) or '–'}</td>
+<td class="num" data-val="{b.get('pp_max','')}">{num(b.get('pp_max')) or '–'} <span class="dim small">{esc(b.get('pp_max_ctx',''))}</span></td>
+<td class="num" data-val="{b.get('tg_9k','')}">{num(b.get('tg_9k')) or '–'}</td>
+<td class="num" data-val="{b.get('tg_max','')}">{num(b.get('tg_max')) or '–'}</td>
 <td style="width:16%"><div class="bar"><i style="width:{pct}%"></i></div></td>
 </tr>"""
         sections += f"""
@@ -767,18 +738,14 @@ def build_benchmarks() -> dict:
     content = f"""
 <span class="eyebrow">benchmarks</span>
 <h1>tg and pp, per rig</h1>
-<p class="lede">Prompt processing (<code>pp</code>) and token generation (<code>tg</code>) measured with
-llama-bench on the card each entry runs on. Two depths per axis: <code>@9k</code> shallow, and
-<code>@max</code> at ~98% of the configured window.</p>
+<p class="lede">Prompt processing and decode, measured with llama-bench on the card each entry runs
+on. Two depths per axis: <code>@9k</code> shallow, <code>@max</code> near the configured window.</p>
 
 <div class="note">
-  <p><strong>Read the depth before the number.</strong> On a static-KV backend, decode slows as the
-  cache grows; a <code>tg @max</code> row is the honest number for a long-context agent loop, and
-  <code>tg @9k</code> is the honest number for a chat turn. Mixing an HTTP-gateway measurement with a
-  llama-bench row is the other classic mistake — the gateway adds queueing and tokenize/detokenize
-  time that llama-bench does not. Both are on the card; only one of them is comparable.</p>
-  <p>Rows without numbers were deployed but never benched. They are simply absent here rather than
-  guessed at.</p>
+  <p>Read the depth before the number. Decode slows as the cache fills, so <code>tg @9k</code> is a
+  chat turn and <code>tg @max</code> is a long agent loop. Do not compare either with an HTTP
+  measurement: the gateway adds tokenisation and queueing. Entries with no row were never benched and
+  are absent here.</p>
 </div>
 
 {sections}
@@ -836,10 +803,9 @@ def build_flags() -> dict:
 
     content = f"""
 <span class="eyebrow">reference</span>
-<h1>Flags these servers actually pass</h1>
-<p class="lede">{len(FLAG_USE)} distinct flags across {ENTRIES_WITH_FLAGS} engine invocations on three
-backends. Every row is a flag that appears in a deployed stanza, with the values it was given and the
-description recorded next to it — not a copy of <code>--help</code>.</p>
+<h1>Flags I pass</h1>
+<p class="lede">{len(FLAG_USE)} distinct flags across {ENTRIES_WITH_FLAGS} engine invocations. Each row
+is a flag from a deployed stanza, with the values it got and the note I recorded beside it.</p>
 
 <div class="stats">
   <div class="stat"><b>{len(FLAG_USE)}</b><span>flags in use</span></div>
@@ -849,27 +815,21 @@ description recorded next to it — not a copy of <code>--help</code>.</p>
 </div>
 
 <div class="note">
-  <p><strong>The boring flags are the interesting ones.</strong> <code>--host 127.0.0.1</code> and
-  <code>--port ${{PORT}}</code> appear on {FLAG_USE['--host']['count']} of these entries: the backend never
-  faces the network, the gateway owns the port. <code>-ngl 999</code> appears on all
-  {FLAG_USE['-ngl']['count']} llama.cpp invocations — offload everything and let the runtime decide
-  where the weights land, instead of hand-computing a layer count per model.</p>
+  <p><code>--host 127.0.0.1</code> and <code>--port ${{PORT}}</code> appear on
+  {FLAG_USE['--host']['count']} entries: the backend sits on loopback and the gateway owns the port.
+  <code>-ngl 999</code> is on all {FLAG_USE['-ngl']['count']} llama.cpp invocations.</p>
 </div>
 
 {sections}
 
 <div class="note acc">
-  <p><strong>On <code>tg</code> and <code>pp</code> values:</strong> the flags change them, and the
-  card records both. <code>-ub</code>/<code>-b</code> move <code>pp</code>
-  (<code>-ub</code> appears {FLAG_USE.get('-ub', {'count': 0})['count']} times, tuned per model);
-  <code>--cache-type-k/v</code> and <code>-c</code> move <code>tg</code> at depth. Where a flag was
-  chosen because of a measurement, the number is in that entry's notes and on
-  <a href="{u('/benchmarks/')}">benchmarks</a>.</p>
+  <p>Flags move the numbers. <code>-ub</code> and <code>-b</code> move <code>pp</code>;
+  <code>--cache-type-k/v</code> and <code>-c</code> move <code>tg</code> at depth. Where a value was
+  chosen from a measurement, it is in that entry's notes.</p>
 </div>
 
-<p class="small dim">Gateway-side options (<code>ttl</code>, <code>checkEndpoint</code>,
-<code>pricing</code>, <code>groups</code>) are documented per rig on the
-<a href="{u('/rigs/')}">rig pages</a>, since they belong to llama-swap rather than the engine.</p>
+<p class="small dim">Gateway options (<code>ttl</code>, <code>checkEndpoint</code>,
+<code>pricing</code>) are on the <a href="{u('/rigs/')}">rig pages</a>.</p>
 """
     return page("flags/index.html", "llama.cpp flag reference · llm-playbooks",
                 f"All {len(FLAG_USE)} engine flags used across the deployed entries, with the values each "
@@ -909,20 +869,17 @@ def build_tools() -> list[dict]:
     merged = {r: len([p for p in PRS if p["repo"] == r and p["merged"]]) for r in {p["repo"] for p in PRS}}
     content = f"""
 <span class="eyebrow">stack</span>
-<h1>The pieces around the models</h1>
-<p class="lede">An engine turns weights into tokens; a gateway keeps several engines alive behind one
-port; a client is what you type into. These are the ones in this fleet, plus the shortest-path
-alternatives — each page says which is which.</p>
+<h1>Stack</h1>
+<p class="lede">An engine turns weights into tokens, a gateway keeps several behind one port, a
+client is what you type into. Each page says whether it is in this fleet or an alternative.</p>
 
 <div class="grid grid-3">{cards_html}</div>
 
 <div class="note">
-  <p><strong>What this fleet runs:</strong> llama-swap in front, llama.cpp SYCL / CUDA / Metal behind it
-  for {len([e for e in ENTRIES if e['engine_family'] == 'llamacpp'])} entries, vLLM for
-  {len([e for e in ENTRIES if e['engine_family'] == 'vllm'])}, MLX for
+  <p>llama-swap in front; llama.cpp for {len([e for e in ENTRIES if e['engine_family'] == 'llamacpp'])}
+  entries, vLLM for {len([e for e in ENTRIES if e['engine_family'] == 'vllm'])}, MLX for
   {len([e for e in ENTRIES if e['engine_family'] == 'mlx'])}, plus an image server and one Apple
-  Foundation Models entry. Everything speaks the same OpenAI-compatible API, which is why the gateway
-  can swap them.</p>
+  Foundation Models entry. </p>
 </div>
 
 <h2>Upstream contributions by repository</h2>
@@ -946,7 +903,7 @@ alternatives — each page says which is which.</p>
             if es:
                 sample = "".join(
                     f'<li><a href="{model_url(e)}">{esc(e["display"])}</a> '
-                    f'<span class="dim">— {esc(short_rig(e))}</span></li>'
+                    f'<span class="dim">· {esc(short_rig(e))}</span></li>'
                     for e in es[:6])
                 more = (f'<li class="dim">+{len(es) - 6} more in the catalogue</li>'
                         if len(es) > 6 else "")
@@ -1011,10 +968,10 @@ def build_improvements() -> dict:
 
     content = f"""
 <span class="eyebrow">upstream</span>
-<h1>Fixes that came out of these rigs</h1>
-<p class="lede">{len(PRS)} pull requests authored against llama.cpp and llama-swap from running this
-fleet: {len(MERGED)} merged, {len(OPEN_PRS)} still open or closed unmerged. The impact line under each
-title is the measurement from the card that motivated it, not a restatement of the commit message.</p>
+<h1>Upstream work</h1>
+<p class="lede">{len(PRS)} pull requests to llama.cpp and llama-swap from running this fleet:
+{len(MERGED)} merged, {len(OPEN_PRS)} open or closed. The impact line is the measurement from the card
+that motivated it.</p>
 
 <div class="stats">
   <div class="stat"><b>{len(MERGED)}</b><span>merged</span></div>
@@ -1034,13 +991,11 @@ title is the measurement from the card that motivated it, not a restatement of t
 <div data-catalogue>{rows}<p class="empty" data-empty hidden>Nothing matches.</p></div>
 
 <h2>How these get found</h2>
-<p>None of this starts with reading the kernel. It starts with a model that should run at a given
-context and does not: one number on a card is wrong, the profile says the time is in a kernel nobody
-tuned for this shape, and the fix is whatever makes the card's claim true. That is why the entries
-carry both the config and the measurement — the config is the reproducer.</p>
-<p>State, dates and diff sizes on this page come from a snapshot of the GitHub API, not from the
-cards, so a PR that landed upstream after its card was written shows as merged here. Refresh it with
-<code>python3 tools/refresh_prs.py</code>.</p>
+<p>None of it starts in the kernel. A model misses its number at some context, the profile points at a
+kernel that was never tuned for that shape, and the fix is whatever makes the card true. That is why
+each entry carries both config and measurement: the config is the reproducer.</p>
+<p>State and diff sizes come from the GitHub API, so a PR that merged after its card was written shows
+as merged. Refresh with <code>python3 tools/refresh_prs.py</code>.</p>
 """
     return page("improvements/index.html", "Upstream work · llm-playbooks",
                 f"{len(PRS)} pull requests to llama.cpp and llama-swap from these deployments, "
@@ -1070,7 +1025,7 @@ def build_404() -> dict:
 <section class="hero">
   <span class="eyebrow">404</span>
   <h1>No such entry.</h1>
-  <p class="lede">The page is not here. The catalogue, the flags and the benchmarks are.</p>
+  <p class="lede">That page is not here.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="{u('/models/')}">Catalogue →</a>
     <a class="btn" href="{u('/')}">Home</a>
@@ -1152,7 +1107,41 @@ def audit(pages: list[dict]) -> None:
         if inbound[p["canonical"]] == 0:
             problems.append(f"{p['path']}: orphan (no inbound link from page content)")
 
-    # 4. empty rendered bits that usually mean a parser miss
+    # 4. house style: this is Anant's copy, not marketing copy
+    BANNED = ["delve", "leverage", "landscape", "thrilled", "seamless", "cutting-edge",
+              "best-in-class", "world-class", "game-chang", "unlock", "empower", "journey",
+              "let that sink in", "load-bearing", "here is where", "not just", "isn't just",
+              "it's not about", "supercharge", "robust solution", "in today's"]
+    if "\u2014" in (SITE / "build.py").read_text(encoding="utf-8"):
+        problems.append("build.py: em dash in copy (use a comma, colon or full stop)")
+    for path in sorted((ROOT / "knowledge").rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        if "\u2014" in text:
+            problems.append(f"{path.relative_to(ROOT)}: em dash")
+        low = text.lower()
+        for phrase in BANNED:
+            if phrase in low:
+                problems.append(f"{path.relative_to(ROOT)}: banned phrase {phrase!r}")
+
+    # prose budget, measured with tables and code stripped: guard against copy regrowth
+    BUDGET = {"index.html": 270, "models/index.html": 130, "flags/index.html": 160,
+              "benchmarks/index.html": 180, "rigs/index.html": 150, "tools/index.html": 280,
+              "improvements/index.html": 430, "method/index.html": 380, "playbooks/index.html": 480}
+    for p in pages:
+        key = p["path"]
+        if key.startswith(("models/", "rigs/")) and key not in ("models/index.html", "rigs/index.html"):
+            budget = 320
+        else:
+            budget = BUDGET.get(key, 260)
+        prose = re.sub(r"<table.*?</table>", " ", p["html"], flags=re.S)
+        prose = re.sub(r"<pre.*?</pre>", " ", prose, flags=re.S)
+        prose = re.sub(r"<details.*?</details>", " ", prose, flags=re.S)
+        prose = re.sub(r"<[^>]+>", " ", prose)
+        words = len(re.findall(r"[A-Za-z][A-Za-z0-9_'-]+", html.unescape(prose)))
+        if words > budget:
+            problems.append(f"{key}: {words} prose words, budget {budget}")
+
+    # 5. empty rendered bits that usually mean a parser miss
     for p in pages:
         for marker in ("{{", "}}"):
             if marker in p["html"]:
