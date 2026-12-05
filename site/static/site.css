@@ -136,7 +136,7 @@ li::marker { color: var(--faint); }
 /* ---------- hero ---------- */
 
 .hero { padding: 3.5rem 0 1rem; }
-.hero h1 { max-width: 22ch; }
+.hero h1 { max-width: 32ch; }
 .hero .lede { margin-top: 1rem; }
 .hero-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.75rem; }
 
@@ -187,7 +187,7 @@ a.card:hover {
 .card h3 { margin: .1rem 0 .45rem; font-size: 1rem; color: var(--text); }
 .card p { margin: 0; font-size: .9rem; color: var(--dim); max-width: none; text-wrap: pretty; }
 .card .kicker {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .12em;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .12em;
   text-transform: uppercase; color: var(--acc);
 }
 .card .count {
