@@ -10,7 +10,7 @@
   --text: #dde5f0;
   --text-2: #b3c0d2;
   --dim: #8b99ad;
-  --faint: #66748a;
+  --faint: #7d8ba1;
   --acc: #5eead4;
   --acc-dim: #2dd4bf;
   --amber: #f5b95c;
@@ -105,7 +105,7 @@ h2[id], h3[id], section[id], div[id] { scroll-margin-top: 78px; }
 /* ---------- typography ---------- */
 
 main { padding: 3rem 0 5rem; }
-h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .6rem; font-weight: 650; letter-spacing: -.015em; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .6rem; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
 h1 { font-size: clamp(2rem, 4.6vw, 3.05rem); letter-spacing: -.03em; }
 h2 { font-size: 1.35rem; margin-top: 2.75rem; }
 h3 { font-size: 1.05rem; margin-top: 1.75rem; }
@@ -173,6 +173,7 @@ li::marker { color: var(--faint); }
 .grid { display: grid; gap: 1rem; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+@media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
 .card {
   display: block; background: var(--bg-soft); border: 1px solid var(--line);
@@ -184,7 +185,7 @@ a.card:hover {
   transform: translateY(-2px);
 }
 .card h3 { margin: .1rem 0 .45rem; font-size: 1rem; color: var(--text); }
-.card p { margin: 0; font-size: .9rem; color: var(--dim); max-width: none; }
+.card p { margin: 0; font-size: .9rem; color: var(--dim); max-width: none; text-wrap: pretty; }
 .card .kicker {
   font-family: var(--mono); font-size: .7rem; letter-spacing: .12em;
   text-transform: uppercase; color: var(--acc);
