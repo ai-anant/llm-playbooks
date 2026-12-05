@@ -85,16 +85,17 @@
   for (const table of $$("table[data-sortable]")) {
     const body = table.tBodies[0];
     const heads = $$("th[data-sortby]", table);
-    heads.forEach((th, idx) => {
+    heads.forEach((th) => {
       th.addEventListener("click", () => {
+        const col = th.cellIndex;
         const numeric = th.dataset.type === "number";
         const dir = th.dataset.sort === "desc" ? "asc" : "desc";
         heads.forEach((h) => h.removeAttribute("data-sort"));
         th.dataset.sort = dir;
         const rows = [...body.rows].filter((r) => !r.classList.contains("empty"));
         rows.sort((a, b) => {
-          const av = a.cells[idx].dataset.val ?? a.cells[idx].textContent.trim();
-          const bv = b.cells[idx].dataset.val ?? b.cells[idx].textContent.trim();
+          const av = a.cells[col].dataset.val ?? a.cells[col].textContent.trim();
+          const bv = b.cells[col].dataset.val ?? b.cells[col].textContent.trim();
           if (numeric) {
             const an = parseFloat(av), bn = parseFloat(bv);
             const aN = Number.isFinite(an), bN = Number.isFinite(bn);

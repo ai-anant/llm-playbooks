@@ -446,7 +446,7 @@ def build_models_index() -> dict:
             return f'<td class="num {cls}" data-val="{v if v is not None else ""}">{num(v) if v is not None else "—"}</td>'
 
         rows.append(f"""<tr data-entry data-tags="{esc(data_tags)}" data-search="{esc(search_blob)}">
-<td class="name"><a href="{model_url(e)}">{esc(e['display'])}</a>
+<td class="name" data-val="{esc(e['display'])}"><a href="{model_url(e)}">{esc(e['display'])}</a>
   <div class="tag-row">{tag_pills(e['tags'])}</div></td>
 <td class="mono">{esc(short_rig(e))}</td>
 <td class="mono">{esc(engine_label(e))}</td>
@@ -657,7 +657,7 @@ backend, VRAM, gateway settings and macros, roster, and the upstream work it pro
                            f'</tr></thead><tbody>{macros}</tbody></table></div></details>')
 
         roster = "".join(
-            f'<tr><td class="name"><a href="{model_url(e)}">{esc(e["display"])}</a></td>'
+            f'<tr><td class="name" data-val="{esc(e["display"])}"><a href="{model_url(e)}">{esc(e["display"])}</a></td>'
             f'<td class="mono">{esc(engine_label(e))}</td>'
             f'<td class="mono">{esc(e["quant"].split(", ")[0])}</td>'
             f'<td class="num">{num(e["context"]) if e["context"] else "—"}</td>'
@@ -728,7 +728,7 @@ def build_benchmarks() -> dict:
             tg = b.get("tg_9k") or 0
             pct = max(2, round(100 * tg / top))
             rows += f"""<tr>
-<td class="name"><a href="{model_url(e)}">{esc(e['display'])}</a></td>
+<td class="name" data-val="{esc(e['display'])}"><a href="{model_url(e)}">{esc(e['display'])}</a></td>
 <td class="mono">{esc(e['quant'].split(',')[0].split(' (')[0])}</td>
 <td class="num">{num(e['context']) if e['context'] else '—'}</td>
 <td class="num" data-val="{b.get('pp_9k','')}">{num(b.get('pp_9k')) or '—'}</td>
