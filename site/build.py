@@ -899,22 +899,19 @@ client is what you type into. Each page says whether it is in this fleet or an a
         es = fleet["entries"]
         body = render_md(doc["body"], doc["repo_path"])
         fleet_html = ""
-        if fm.get("fleet"):
-            if es:
-                sample = "".join(
-                    f'<li><a href="{model_url(e)}">{esc(e["display"])}</a> '
-                    f'<span class="dim">· {esc(short_rig(e))}</span></li>'
-                    for e in es[:6])
-                more = (f'<li class="dim">+{len(es) - 6} more in the catalogue</li>'
-                        if len(es) > 6 else "")
-                fleet_html = f"""
-<h2>In this fleet</h2>
-<p>{len(es)} of the {len(ENTRIES)} entries use it, across
-{len(fleet['rigs'])} rig{'s' if len(fleet['rigs']) > 1 else ''}.</p>
-<ul>{sample}{more}</ul>"""
-            else:
-                fleet_html = ('<div class="note"><p>Listed as context, not as part of this fleet: nothing '
-                              'in <code>cards/</code> runs it today.</p></div>')
+        if es:
+            sample = "".join(
+                f'<li><a href="{model_url(e)}">{esc(e["display"].split(" (")[0])}</a>'
+                f'<br><span class="dim">{esc(short_rig(e))}</span></li>'
+                for e in es[:5])
+            more = (f'<li class="dim">+{len(es) - 5} more</li>' if len(es) > 5 else "")
+            fleet_html = f"""
+<div class="aside-block">
+  <div class="k">In this fleet</div>
+  <p class="small dim">{len(es)} of {len(ENTRIES)} entries, {len(fleet['rigs'])}
+  rig{'s' if len(fleet['rigs']) > 1 else ''}.</p>
+  <ul class="aside-list">{sample}{more}</ul>
+</div>"""
 
         links = []
         if fm.get("repo"):
@@ -930,9 +927,15 @@ client is what you type into. Each page says whether it is in this fleet or an a
   <div class="sub">{esc(fm.get('role', ''))} {('· ' + links_html) if links_html else ''}</div>
 </header>
 
-<div class="prose">
-{body}
-{fleet_html}
+<div class="doc">
+  <div class="prose">{body}</div>
+  <aside class="doc-aside">
+    {fleet_html or '<div class="aside-block"><div class="k">In this fleet</div><p class="small dim">No entry in <code>cards/</code> runs it. Listed as context.</p></div>'}
+    <div class="aside-block">
+      <div class="k">Elsewhere</div>
+      <ul class="aside-list">{''.join(f'<li>{l}</li>' for l in links) or '<li class="dim">no links recorded</li>'}</ul>
+    </div>
+  </aside>
 </div>
 """
         out.append(page(f"tools/{slug}/index.html", f"{fm.get('title', slug)} · llm-playbooks",
