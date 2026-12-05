@@ -451,7 +451,7 @@ def build_models_index() -> dict:
 <td class="mono">{esc(short_rig(e))}</td>
 <td class="mono">{esc(engine_label(e))}</td>
 <td class="mono">{esc(e['quant'].split(',')[0].split(' (')[0])}</td>
-<td class="num">{num(e['context']) if e['context'] else '—'}</td>
+<td class="num" data-val="{e['context'] or ''}">{num(e['context']) if e['context'] else '—'}</td>
 {cell(bench_of(e, 'pp_9k'))}
 {cell(bench_of(e, 'tg_9k'), 'tg')}
 </tr>""")
@@ -474,10 +474,12 @@ Entries without <code>pp</code>/<code>tg</code> numbers were served but never be
 <p class="result-line" data-count></p>
 
 <div class="table-wrap" data-catalogue>
-<table>
+<table data-sortable>
   <thead><tr>
-    <th>Entry</th><th>Rig</th><th>Engine</th><th>Quant</th>
-    <th class="num">Ctx</th><th class="num">pp @9k</th><th class="num">tg @9k</th>
+    <th data-sortby data-type="text">Entry</th><th>Rig</th><th>Engine</th><th>Quant</th>
+    <th class="num" data-sortby data-type="number">Ctx</th>
+    <th class="num" data-sortby data-type="number">pp @9k</th>
+    <th class="num" data-sortby data-type="number">tg @9k</th>
   </tr></thead>
   <tbody>
     {''.join(rows)}
