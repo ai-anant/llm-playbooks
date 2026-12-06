@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCPM5-2B (Q8_0 GGUF, thinking + tools) · llm-playbooks</title>
+<meta name="description" content="MiniCPM5-2B (Q8_0 GGUF, thinking + tools) on M4 Max: Q8_0, author quant (2.5 GB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/apple-m4-max-128gb-unified/minicpm5-2b/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="MiniCPM5-2B (Q8_0 GGUF, thinking + tools) · llm-playbooks">
+<meta property="og:description" content="MiniCPM5-2B (Q8_0 GGUF, thinking + tools) on M4 Max: Q8_0, author quant (2.5 GB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/apple-m4-max-128gb-unified/minicpm5-2b/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/apple-m4-max-128gb-unified/">M4 Max</a><span>/</span>minicpm5-2b</nav>
+
+<header class="detail-head">
+  <h1>MiniCPM5-2B (Q8_0 GGUF, thinking + tools)</h1>
+  <div class="sub">Apple M4 Max (128 GB unified memory) · llama.cpp · entry <code>minicpm5-2b</code></div>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>2.5B total / 2.5B active (dense)</dd></div><div class="spec"><dt>Type</dt><dd>Dense (llama arch, 42 layers, GQA 16/2) | thinking default-on | tools</dd></div><div class="spec"><dt>Quant</dt><dd>Q8_0, author quant (2.5 GB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 131072</dd></div><div class="spec"><dt>Context</dt><dd>131072 (native)</dd></div><div class="spec"><dt>Runtime</dt><dd>Metal</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>MiniCPM (--jinja; reasoning parsed)</dd></div><div class="spec"><dt>Batch</dt><dd>-b 512 -ub 128 (measured laptop profile)</dd></div><div class="spec"><dt>Reasoning</dt><dd>reasoning_effort low/med/high -&gt; budget 512/2048/8192 | default uncapped</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/MiniCPM5-2B/current.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">131072</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">f16</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">f16</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">-b</td><td class="mono">512</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">128</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--reasoning-format</td><td class="mono">deepseek</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--temp</td><td class="mono">1.0</td><td>Default sampling temperature (client per-request values override).</td></tr><tr><td class="mono">--top-p</td><td class="mono">0.95</td><td>Default top-p sampling.</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.0</td><td>Default min-p sampling.</td></tr></tbody></table>
+</div>
+
+<h2>Notes</h2><ul><li><p>2B, 127.7 tok/s, thinking default-on, tools verified (2026-08-27 era measurement).</p></li></ul>
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>minicpm5-2b:
+  name: MiniCPM5-2B (Q8_0 GGUF, thinking + tools)
+  description: &#x27;Type: Dense (llama arch, 42 layers, GQA 16/2) | thinking default-on | tools
+
+    Parameter: 2.5B total / 2.5B active (dense)
+
+    Source: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF
+
+    Engine: Metal
+
+    Inference: anantshri/llama.cpp (fleet-stable-20261021 @ 458f4d672)
+
+    Quant: Q8_0, author quant (2.5 GB)
+
+    KV Cache: F16 @ 131072
+
+    Batch: -b 512 -ub 128 (measured laptop profile)
+
+    Context window: 131072 (native)
+
+    Chat template: MiniCPM (--jinja; reasoning parsed)
+
+    Sampling: temp 1.0 / top_p 0.95 (card) — min_p pinned 0.0
+
+    Measured: 121.0 tok/s decode; clean tool call (2026-09-08, shallow)
+
+    Reasoning: reasoning_effort low/med/high -&gt; budget 512/2048/8192 | default uncapped
+
+    &#x27;
+  cmd: &#x27;${llama-server-bin}
+
+    -m ${gguf-models}/MiniCPM5-2B/current.gguf
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 131072
+
+    --cache-type-k f16 --cache-type-v f16
+
+    -b 512 -ub 128
+
+    --flash-attn on
+
+    --jinja
+
+    --reasoning-format deepseek
+
+    --temp 1.0 --top-p 0.95 --min-p 0.0
+
+    &#x27;
+  capabilities:
+    max_output_tokens: 32768
+    reasoning:
+      default: low
+      efforts:
+        low: 512
+        medium: 2048
+        high: 8192
+  ttl: 600</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/apple-m4-max-128gb-unified/models/minicpm5-2b.md" rel="noopener">cards/apple-m4-max-128gb-unified/models/minicpm5-2b.md</a>
+ · weights: <a href='https://huggingface.co/openbmb/MiniCPM5-2B-GGUF' rel='noopener'>https://huggingface.co/openbmb/MiniCPM5-2B-GGUF</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

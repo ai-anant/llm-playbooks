@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k) · llm-playbooks</title>
+<meta name="description" content="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k) on RTX PRO 5000: GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16 (IQ1_M tier name, zero IQ1_M tensors) + Q4_K_M draft head (2.79 GB), 262144 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-gsq-rco-mtp/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k) · llm-playbooks">
+<meta property="og:description" content="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k) on RTX PRO 5000: GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16 (IQ1_M tier name, zero IQ1_M tensors) + Q4_K_M draft head (2.79 GB), 262144 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-gsq-rco-mtp/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/nvidia-rtx-pro-5000-48gb-cuda/">RTX PRO 5000</a><span>/</span>qwen3.8-flash-next-gsq-rco-mtp</nav>
+
+<header class="detail-head">
+  <h1>Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k)</h1>
+  <div class="sub">NVIDIA RTX PRO 5000 (Blackwell, sm_120, 48 GB) · llama.cpp · entry <code>qwen3.8-flash-next-gsq-rco-mtp</code></div>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>176.9B original / ~6B active; 50% routed experts removed</dd></div><div class="spec"><dt>Type</dt><dd>Expert-pruned MoE (qwen4exp; 256 of 512 routed experts/layer) | text-only</dd></div><div class="spec"><dt>Quant</dt><dd>GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16 (IQ1_M tier name, zero IQ1_M tensors) + Q4_K_M draft head (2.79 GB)</dd></div><div class="spec"><dt>KV cache</dt><dd>q8_0 @ 262144 (~3.19 GiB; only 12 of 48 layers are full-attention)</dd></div><div class="spec"><dt>Context</dt><dd>262144 (native max)</dd></div><div class="spec"><dt>Runtime</dt><dd>CUDA (sm_120)</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>not recorded</dd></div><div class="spec"><dt>Gateway pricing /1M</dt><dd>in $0.15 · out $0.47</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/Qwen3.8-Flash-Next-GSQ-RCO/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">-md</td><td class="mono">${gguf-models}/Qwen3.8-Flash-Next-MTP/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf</td><td>Drafter weights for speculative decoding (MTP drafter GGUF, DFlash drafter, etc.).</td></tr><tr><td class="mono">--spec-type</td><td class="mono">draft-mtp</td><td>Speculative decoding mode: draft (separate drafter), mtp (in-pack MTP heads), ngram-mod (n-gram drafting for verbatim-repetitive output).</td></tr><tr><td class="mono">--spec-draft-n-max</td><td class="mono">4</td><td>Max tokens speculated per step.</td></tr><tr><td class="mono">--alias</td><td class="mono">qwen3.8-flash-next-gsq-rco-mtp</td><td>Model name the backend reports - kept identical to the entry id clients request.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-lm</td><td class="mono">mmap</td><td>Flash-Next trunk build flag (mmap-based weight loading variant) - build-specific, see that build&#x27;s --help.</td></tr><tr><td class="mono">-lzm</td><td class="mono">on</td><td>Flash-Next trunk build flag (paired with -lm) - build-specific, see that build&#x27;s --help.</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">q8_0</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">q8_0</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">-c</td><td class="mono">262144</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">-b</td><td class="mono">1024</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">256</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--top-k</td><td class="mono">20</td><td>Default top-k sampling.</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.0</td><td>Default min-p sampling.</td></tr></tbody></table>
+</div>
+
+
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>qwen3.8-flash-next-gsq-rco-mtp:
+  name: Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k)
+  description: &quot;Type: Expert-pruned MoE (qwen4exp; 256 of 512 routed experts/layer) | text-only\n⚠️⚠️\
+    \ WHICH MODEL IS THIS: **the CODER — expert-PRUNED, 256 of 512 routed\nexperts retained.** The bare\
+    \ entry id `qwen3.8-flash-next-gsq-rco` carries\nno \&quot;coder\&quot; suffix, which is a naming trap, so verify\
+    \ from the artifact:\n  - this file:  general.name = \&quot;Qwen3.8-Flash-Next GSQ-RCO Coder\&quot;, expert_count\
+    \ = **256**\n  - unpruned:   general.name = \&quot;Qwen3.8-Flash-Next GSQ-RCO\&quot;,       expert_count = **512**\n\
+    The UNPRUNED siblings on this host are `qwen3.8-flash-next-q2-0` and\n`qwen3.8-flash-next-q2-0-abliterated`.\n\
+    ⚠️ Do NOT trust `general.size_label` — it reads `512x56B` on the Coder too\n(vendor label bug). `qwen4exp.expert_count`\
+    \ is the authoritative field.\n⚠️ Nor the on-disk path: the directory is `Qwen3.8-Flash-Next-GSQ-RCO`\n\
+    with NO `-Coder` suffix, while the unpruned one is `...-GSQ-RCO-Unpruned`.\nBare = Coder here, by\
+    \ accident of download order.\nParameter: 176.9B original / ~6B active; 50% routed experts removed\n\
+    Source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF (target revision bba88856f8c3c0c9e40e45f82d05e228b814ac43;\
+    \ live cutover pending)\nEngine: CUDA (sm_120)\nInference: anantshri/llama.cpp (fleet-stable-20261021\
+    \ @ 458f4d672, kpool patch in-branch)\nQuant: GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16 (IQ1_M\
+    \ tier name, zero IQ1_M tensors) + Q4_K_M draft head (2.79 GB)\nKV Cache: q8_0 @ 262144 (~3.19 GiB;\
+    \ only 12 of 48 layers are full-attention)\nContext window: 262144 (native max)\nSpeculative: --spec-type\
+    \ draft-mtp --spec-draft-n-max 4 (measured optimum for this body)\n⚠️ MTP IS NOT BYTE-IDENTICAL TO\
+    \ GREEDY. Aggregate capability is unchanged\n(65-74 of 72-75 across every arm tested, inside a ±5\
+    \ noise floor), but the\nfailure mode is depth-SPECIFIC and silent: at n3 this body answers\n\&quot;reverse\
+    \ the word &#x27;machine&#x27;\&quot; wrong 0/5 times while n5 is 5/5. There is no\n\&quot;safe depth\&quot; — use this entry\
+    \ for throughput on prose/chat/summarisation,\nNOT for spelling, exact-format transforms, or output\
+    \ a parser trusts.\nDepth rationale: swept n2..n16 on 2026-10-03. n4 is the measured peak;\nn8 is\
+    \ already a NET LOSS (0.95x vs no draft) and n16 loses everywhere,\nso \&quot;max supported\&quot; is the peak,\
+    \ not the deepest that loads.\nVRAM: 40532 MiB of 48935 measured at load (bd_ctx_probe.sh, 2026-10-03)\n\
+    Vision: NONE — mmproj deliberately dropped (user directive 2026-10-03);\nfrees ~1.10 GiB which is\
+    \ spent on context instead.\nNo --n-cpu-moe: fully GPU-resident. Host-RAM offload costs ~0.8-1.0 GiB\n\
+    and ~5% prefill PER LAYER and was measured to buy no capability.\n&quot;
+  cmd: &#x27;${llama-server-mtp-bin}
+
+    -m ${gguf-models}/Qwen3.8-Flash-Next-GSQ-RCO/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf
+
+    -md ${gguf-models}/Qwen3.8-Flash-Next-MTP/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf
+
+    --spec-type draft-mtp
+
+    --spec-draft-n-max 4
+
+    --alias qwen3.8-flash-next-gsq-rco-mtp
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -lm mmap -lzm on
+
+    --cache-type-k q8_0 --cache-type-v q8_0
+
+    -c 262144
+
+    -b 1024 -ub 256
+
+    --jinja
+
+    --top-k 20
+
+    --min-p 0.0
+
+    &#x27;
+  checkEndpoint: /health
+  ttl: 600
+  pricing:
+    input: 0.15
+    output: 0.47
+    cached: 0.016</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/nvidia-rtx-pro-5000-48gb-cuda/models/qwen3.8-flash-next-gsq-rco-mtp.md" rel="noopener">cards/nvidia-rtx-pro-5000-48gb-cuda/models/qwen3.8-flash-next-gsq-rco-mtp.md</a>
+ · weights: <a href='ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF' rel='noopener'>ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

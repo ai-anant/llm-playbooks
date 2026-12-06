@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04 · llm-playbooks</title>
+<meta name="description" content="Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04 on Arc B70: self-quant GPTQ INT4 g128, MTP tensors held BF16 (19 GiB), 102400 context, vLLM flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b-vllm/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04 · llm-playbooks">
+<meta property="og:description" content="Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04 on Arc B70: self-quant GPTQ INT4 g128, MTP tensors held BF16 (19 GiB), 102400 context, vLLM flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b-vllm/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/intel-arc-pro-b70-sycl/">Arc B70</a><span>/</span>qwen3.8-27b-vllm</nav>
+
+<header class="detail-head">
+  <h1>Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04</h1>
+  <div class="sub">Intel Arc Pro B70 (Battlemage / Xe2, 32 GB) · vLLM · entry <code>qwen3.8-27b-vllm</code></div>
+  <div class="tag-row"><span class="pill mtp">MTP</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>27B total / 27B active (dense)</dd></div><div class="spec"><dt>Type</dt><dd>Dense hybrid (48 Gated-DeltaNet linear + 16 full-attn of 64) | MTP4 | NO vision</dd></div><div class="spec"><dt>Quant</dt><dd>self-quant GPTQ INT4 g128, MTP tensors held BF16 (19 GiB)</dd></div><div class="spec"><dt>KV cache</dt><dd>FP16 @ 102400 (7.99 GiB)</dd></div><div class="spec"><dt>Context</dt><dd>102400 (native 262144)</dd></div><div class="spec"><dt>Runtime</dt><dd>XPU/SYCL (torch 2.13.0+xpu)</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>1800s</dd></div><div class="spec"><dt>Chat template</dt><dd>not recorded</dd></div><div class="spec"><dt>Gateway pricing /1M</dt><dd>in $0.42 · out $3</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--served-model-name</td><td class="mono">qwen3.8-27b-vllm</td><td>vLLM: model name exposed on the API - matches the entry id.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">--quantization</td><td class="mono">gptq</td><td>vLLM: weight quantization scheme (GPTQ INT4 g128 = the proven XPU recipe).</td></tr><tr><td class="mono">--dtype</td><td class="mono">float16</td><td>vLLM: activation/weights dtype at runtime.</td></tr><tr><td class="mono">--max-model-len</td><td class="mono">102400</td><td>vLLM: max context length served.</td></tr><tr><td class="mono">--gpu-memory-utilization</td><td class="mono">0.95</td><td>vLLM: fraction of VRAM the engine may claim (pre-allocates KV pool).</td></tr><tr><td class="mono">--kv-cache-dtype</td><td class="mono">auto</td><td>vLLM: KV dtype (auto = FP16; fp8 measured slower-or-equal on both axes on XPU).</td></tr><tr><td class="mono">--max-num-seqs</td><td class="mono">8</td><td>vLLM: max concurrent sequences.</td></tr><tr><td class="mono">--no-enable-prefix-caching</td><td class="mono">_(flag)_</td><td>vLLM: disable prefix caching (measured interacting with MTP on this build).</td></tr><tr><td class="mono">--language-model-only</td><td class="mono">_(flag)_</td><td>Skip loading the vision projector - text-only (the mmproj VRAM was traded for context).</td></tr><tr><td class="mono">--speculative-config</td><td class="mono">&#x27;{&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:4}&#x27;</td><td>vLLM: speculative decoding configuration (MTP).</td></tr></tbody></table>
+</div>
+
+<h2>Notes</h2><ul><li><p>vLLM XPU entry. On this card vLLM measured ~2x llama.cpp on the same harness (opposite verdict vs the CUDA box). --kv-cache-dtype auto (FP16); fp8 KV measured slower-or-equal on both axes.</p></li><li><p>Escape hatch for the llama.cpp grammar limit (huge client tool schemas crash every llama.cpp entry).</p></li></ul>
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>qwen3.8-27b-vllm:
+  name: Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04
+  description: &#x27;Type: Dense hybrid (48 Gated-DeltaNet linear + 16 full-attn of 64) | MTP4 | NO vision
+
+    Parameter: 27B total / 27B active (dense)
+
+    Source: https://huggingface.co/Qwen/Qwen3.8-27B
+
+    Engine: XPU/SYCL (torch 2.13.0+xpu)
+
+    Inference: vllm-project/vllm (0.28.0)
+
+    Quant: self-quant GPTQ INT4 g128, MTP tensors held BF16 (19 GiB)
+
+    KV Cache: FP16 @ 102400 (7.99 GiB)
+
+    Context window: 102400 (native 262144)
+
+    Speculative: native MTP (n=4)
+
+    Measured: 52.4 tok/s @8.1k / 50.1 @97.9k (2.07-2.84x vs llama.cpp sibling)
+
+    Quality battery 2026-09-04: needles 9/9 @15k-99k all depths; canaries 14/15;
+
+    spec parity 10/10 byte-identical; concurrency 2/4/8 + 4x8k clean.
+
+    Detail: logs/the Arc B70 box/2026-09-04-quality-battery.md
+
+    &#x27;
+  cmd: &#x27;${vllm-bin} serve ${hf-models}/Qwen3.8-27B-GPTQ-Int4-MTP
+
+    --served-model-name qwen3.8-27b-vllm
+
+    --host 127.0.0.1 --port ${PORT}
+
+    --quantization gptq
+
+    --dtype float16
+
+    --max-model-len 102400
+
+    --gpu-memory-utilization 0.95
+
+    --kv-cache-dtype auto
+
+    --max-num-seqs 8
+
+    --no-enable-prefix-caching
+
+    --language-model-only
+
+    --speculative-config &#x27;&#x27;{&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:4}&#x27;&#x27;
+
+    &#x27;
+  checkEndpoint: /health
+  ttl: 1800
+  pricing:
+    input: 0.42
+    output: 3.0
+    cached: 0.085</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/intel-arc-pro-b70-sycl/models/qwen3.8-27b-vllm.md" rel="noopener">cards/intel-arc-pro-b70-sycl/models/qwen3.8-27b-vllm.md</a>
+ · weights: <a href='https://huggingface.co/Qwen/Qwen3.8-27B' rel='noopener'>https://huggingface.co/Qwen/Qwen3.8-27B</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack · llm-playbooks</title>
+<meta name="description" content="The engines, gateways, measurement tools and clients used around these deployments, and where each appears in the fleet.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/tools/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Stack · llm-playbooks">
+<meta property="og:description" content="The engines, gateways, measurement tools and clients used around these deployments, and where each appears in the fleet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/tools/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/" aria-current="page">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">stack</span>
+<h1>Stack</h1>
+<p class="lede">An engine turns weights into tokens, a gateway keeps several behind one port, a
+client is what you type into. Each page says whether it is in this fleet or an alternative.</p>
+
+<div class="grid grid-3"><a class="card" href="/llm-playbooks/tools/llama-cpp/">
+<span class="kicker">Engine</span>
+<h3>llama.cpp</h3>
+<p>C/C++ inference on ggml, one codebase across CUDA, Metal, SYCL and CPU.</p>
+<span class="count">66 entries →</span></a><a class="card" href="/llm-playbooks/tools/llama-swap/">
+<span class="kicker">Gateway</span>
+<h3>llama-swap</h3>
+<p>One port in front of many engines, starting and stopping them on demand.</p>
+<span class="count">every entry →</span></a><a class="card" href="/llm-playbooks/tools/vllm/">
+<span class="kicker">Engine</span>
+<h3>vLLM</h3>
+<p>Throughput-first serving with PagedAttention and continuous batching.</p>
+<span class="count">2 entries →</span></a><a class="card" href="/llm-playbooks/tools/mlx/">
+<span class="kicker">Engine</span>
+<h3>MLX and mlx-lm</h3>
+<p>Apple&#x27;s array framework, with a language-model runtime on unified memory.</p>
+<span class="count">3 entries →</span></a><a class="card" href="/llm-playbooks/tools/sd-server/">
+<span class="kicker">Engine · images</span>
+<h3>stable-diffusion.cpp (sd-server)</h3>
+<p>Diffusion on ggml, so image models are quantised files too.</p>
+<span class="count">5 entries →</span></a><a class="card" href="/llm-playbooks/tools/llama-bench/">
+<span class="kicker">Measurement</span>
+<h3>llama-bench</h3>
+<p>The binary behind every tg and pp number on this site.</p>
+<span class="count">every number here →</span></a><a class="card" href="/llm-playbooks/tools/huggingface/">
+<span class="kicker">Source · weights</span>
+<h3>Hugging Face Hub</h3>
+<p>Where the GGUF files come from, including community quants.</p>
+<span class="count">source of the weights →</span></a><a class="card" href="/llm-playbooks/tools/open-webui/">
+<span class="kicker">Client</span>
+<h3>Open WebUI</h3>
+<p>A chat UI that treats any OpenAI-compatible endpoint as its model list.</p>
+<span class="count">not in this fleet →</span></a><a class="card" href="/llm-playbooks/tools/litellm/">
+<span class="kicker">Client · proxy</span>
+<h3>LiteLLM</h3>
+<p>One OpenAI-shaped API over many providers, with keys and budgets.</p>
+<span class="count">not in this fleet →</span></a><a class="card" href="/llm-playbooks/tools/ollama/">
+<span class="kicker">Alternative · runtime</span>
+<h3>Ollama</h3>
+<p>The shortest path from zero to a local chat model.</p>
+<span class="count">not in this fleet →</span></a><a class="card" href="/llm-playbooks/tools/lm-studio/">
+<span class="kicker">Alternative · desktop</span>
+<h3>LM Studio</h3>
+<p>A desktop app with a model browser and a local API behind it.</p>
+<span class="count">not in this fleet →</span></a></div>
+
+<div class="note">
+  <p>llama-swap in front; llama.cpp for 66
+  entries, vLLM for 2, MLX for
+  3, plus an image server and one Apple
+  Foundation Models entry. </p>
+</div>
+
+<h2>Upstream contributions by repository</h2>
+<div class="table-wrap"><table><thead><tr><th>Repository</th><th class="num">PRs</th><th class="num">Merged</th></tr></thead>
+<tbody><tr><td class="mono">ggml-org/llama.cpp</td><td class="num">9</td><td class="num">7</td></tr><tr><td class="mono">mostlygeek/llama-swap</td><td class="num">3</td><td class="num">1</td></tr></tbody>
+</table></div>
+<p class="small"><a href="/llm-playbooks/improvements/">Read what each one changed →</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

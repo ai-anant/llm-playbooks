@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k) · llm-playbooks</title>
+<meta name="description" content="Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k) on Arc B70: Q4_K_M (16.8 GiB) + mmproj-F16 (0.86 GiB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/swift-qwen3.8-27b/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k) · llm-playbooks">
+<meta property="og:description" content="Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k) on Arc B70: Q4_K_M (16.8 GiB) + mmproj-F16 (0.86 GiB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/swift-qwen3.8-27b/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/intel-arc-pro-b70-sycl/">Arc B70</a><span>/</span>swift-qwen3.8-27b</nav>
+
+<header class="detail-head">
+  <h1>Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k)</h1>
+  <div class="sub">Intel Arc Pro B70 (Battlemage / Xe2, 32 GB) · llama.cpp · entry <code>swift-qwen3.8-27b</code></div>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>27B total / 27B active (dense)</dd></div><div class="spec"><dt>Type</dt><dd>Dense hybrid (48 Gated-DeltaNet linear + 16 full-attn of 64) | Vision | MTP</dd></div><div class="spec"><dt>Quant</dt><dd>Q4_K_M (16.8 GiB) + mmproj-F16 (0.86 GiB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 131072 (7.5 GiB)</dd></div><div class="spec"><dt>Context</dt><dd>131072 (native 262144)</dd></div><div class="spec"><dt>Runtime</dt><dd>SYCL (Level Zero)</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>Qwen (--jinja; reasoning parsed; thinking aliases :nothink · :medium)</dd></div><div class="spec"><dt>Gateway pricing /1M</dt><dd>in $0.42 · out $3</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/Swift-Qwen3.8-27B/Swift-Qwen3.8-27B-Q4_K_M.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--mmproj</td><td class="mono">${gguf-models}/Swift-Qwen3.8-27B/mmproj-Swift-Qwen3.8-27B-F16.gguf</td><td>Vision projector file - enables image input for this entry.</td></tr><tr><td class="mono">--image-min-tokens</td><td class="mono">1024</td><td>Minimum tokens budgeted per image (vision quality floor).</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">131072</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">-b</td><td class="mono">4096</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">1024</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">f16</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">f16</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--spec-type</td><td class="mono">draft-mtp,ngram-mod</td><td>Speculative decoding mode: draft (separate drafter), mtp (in-pack MTP heads), ngram-mod (n-gram drafting for verbatim-repetitive output).</td></tr><tr><td class="mono">--spec-draft-n-max</td><td class="mono">3</td><td>Max tokens speculated per step.</td></tr><tr><td class="mono">--spec-draft-p-min</td><td class="mono">0.3</td><td>Draft acceptance probability threshold - tunes acceptance vs wasted drafts.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--spec-type</td><td class="mono">draft-mtp,ngram-mod</td><td>Speculative decoding mode: draft (separate drafter), mtp (in-pack MTP heads), ngram-mod (n-gram drafting for verbatim-repetitive output).</td></tr><tr><td class="mono">--spec-draft-n-max</td><td class="mono">3</td><td>Max tokens speculated per step.</td></tr><tr><td class="mono">--spec-draft-p-min</td><td class="mono">0.3</td><td>Draft acceptance probability threshold - tunes acceptance vs wasted drafts.</td></tr><tr><td class="mono">--reasoning-format</td><td class="mono">deepseek</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--chat-template-kwargs</td><td class="mono">&#x27;{&quot;preserve_thinking&quot;:true}&#x27;</td><td>JSON kwargs passed to the chat template (deprecated flag form). Used here to force thinking off server-side.</td></tr><tr><td class="mono">--top-k</td><td class="mono">20</td><td>Default top-k sampling.</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.0</td><td>Default min-p sampling.</td></tr></tbody></table>
+</div>
+
+<h2>Notes</h2><ul><li><p><code>ggml-org/llama.cpp#32486</code> (open) - dpas F16 arm: +9.3% (2026-11-15).</p></li></ul>
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>swift-qwen3.8-27b:
+  name: Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k)
+  description: &#x27;Type: Dense hybrid (48 Gated-DeltaNet linear + 16 full-attn of 64) | Vision | MTP
+
+    Parameter: 27B total / 27B active (dense)
+
+    Source: https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF
+
+    Engine: SYCL (Level Zero)
+
+    Inference: anantshri/llama.cpp (fleet-opt-20261110 @ 1438246ad + 0001-li-tile + 0001-dpas-f16 (incl.
+    Q80_KG retile; binary = lc-q80-tune)
+
+    Env: GGML_SYCL_FA_DPAS_F16=1 (dpas F16 arm, via ${llama-server-swift-bin}; +9.3% tg128@131k)
+
+    Quant: Q4_K_M (16.8 GiB) + mmproj-F16 (0.86 GiB)
+
+    KV Cache: F16 @ 131072 (7.5 GiB)
+
+    Context window: 131072 (native 262144)
+
+    Chat template: Qwen (--jinja; reasoning parsed; thinking aliases :nothink · :medium)
+
+    &#x27;
+  cmd: &#x27;${llama-server-swift-bin}
+
+    -m ${gguf-models}/Swift-Qwen3.8-27B/Swift-Qwen3.8-27B-Q4_K_M.gguf
+
+    --mmproj ${gguf-models}/Swift-Qwen3.8-27B/mmproj-Swift-Qwen3.8-27B-F16.gguf
+
+    --image-min-tokens 1024
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 131072
+
+    -b 4096 -ub 1024
+
+    --cache-type-k f16 --cache-type-v f16
+
+    --flash-attn on
+
+    --spec-type draft-mtp,ngram-mod
+
+    --spec-draft-n-max 3
+
+    --spec-draft-p-min 0.3
+
+    --jinja
+
+    --spec-type draft-mtp,ngram-mod
+
+    --spec-draft-n-max 3
+
+    --spec-draft-p-min 0.3
+
+    --reasoning-format deepseek
+
+    --chat-template-kwargs &#x27;&#x27;{&quot;preserve_thinking&quot;:true}&#x27;&#x27;
+
+    --top-k 20
+
+    --min-p 0.0
+
+    &#x27;
+  filters:
+    setParamsByID:
+      ${MODEL_ID}:nothink:
+        chat_template_kwargs.enable_thinking: false
+      ${MODEL_ID}:medium:
+        chat_template_kwargs.reasoning_effort: medium
+  ttl: 600
+  pricing:
+    input: 0.42
+    output: 3.0
+    cached: 0.085</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/intel-arc-pro-b70-sycl/models/swift-qwen3.8-27b.md" rel="noopener">cards/intel-arc-pro-b70-sycl/models/swift-qwen3.8-27b.md</a>
+ · weights: <a href='https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF' rel='noopener'>https://huggingface.co/ukisai/Swift-Qwen3.8-27B-GGUF</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

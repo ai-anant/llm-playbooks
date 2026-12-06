@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbooks · llm-playbooks</title>
+<meta name="description" content="The conventions these entries follow, and how to add one.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/playbooks/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Playbooks · llm-playbooks">
+<meta property="og:description" content="The conventions these entries follow, and how to add one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/playbooks/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">operations</span>
+<h1>Playbooks</h1>
+<p class="lede">The conventions these entries follow, and how to add one.</p>
+<div class="prose"><p>These are the choices that survived three rigs. They are not universal rules about local inference.</p>
+<h2 id="entry-shape">Entry shape</h2>
+<p>An entry is a llama-swap stanza plus a card. The stanza carries what the gateway needs: <code>name</code>,
+<code>description</code>, <code>cmd</code>, <code>ttl</code>, <code>checkEndpoint</code> where the engine's health path is not <code>/health</code>, and
+<code>pricing</code>. The card carries what a human needs: type, parameters, source, quant, KV policy, context,
+template, and the measured row.</p>
+<h2 id="bind-to-loopback">Bind to loopback</h2>
+<p><code>--host 127.0.0.1 --port ${PORT}</code> appears on essentially every llama.cpp entry. The engine never
+faces the network, the gateway allocates the port, and several entries coexist without a hand-kept
+port map.</p>
+<h2 id="offload-everything">Offload everything</h2>
+<p>All 66 llama.cpp entries pass <code>-ngl 999</code>. Hand-computing layer counts per model loses to the runtime's
+partial offload, and guessing shows up as a model running at a third of its speed. When the model
+genuinely does not fit, the lever is explicit: <code>--n-cpu-moe N</code> keeps N expert layers in host RAM,
+which is how a 118B-A8B runs on a 32 GB card. It costs host bandwidth, and the notes say so.</p>
+<h2 id="context-then-kv-dtype">Context, then KV dtype</h2>
+<p>Context comes from measured VRAM fit, not from the model's advertised maximum. F16 KV where the
+cache fits, q8_0 where it does not; q8_0 is often what makes 200k reachable. At shallow depth the
+cost is a rounding error. Past about 100k the cache dtype becomes the decode bottleneck, which is the
+measurement that justifies paying it. <code>--override-kv</code> is used where a GGUF declares a smaller window
+than the runtime can serve.</p>
+<h2 id="speculation-is-per-model">Speculation is per model</h2>
+<p>About a third of the entries pass <code>--spec-type</code>, never the same value. <code>draft-mtp</code> where the model
+ships MTP heads, <code>ngram-mod</code> for verbatim-repetitive output, both together for mixed work with
+<code>--spec-draft-n-max 3</code> to keep wasted drafts small. Without MTP heads or repetition, speculation is
+a tax.</p>
+<h2 id="sampling-in-the-entry">Sampling in the entry</h2>
+<p>Unattended clients rarely set sampling, so entries set <code>--top-k</code>, <code>--min-p</code> and <code>--temp</code> for a
+baseline, and advertise reasoning efforts where the model supports them. Abliterated models need an
+explicit <code>--repeat-penalty</code> or they loop; that is a model requirement, not taste.</p>
+<h2 id="adding-an-entry">Adding an entry</h2>
+<ol>
+<li>Bench it. A model without a <code>pp</code>/<code>tg</code> row is a rumour.</li>
+<li>Write the stanza in the rig's <code>models/</code> directory, shaped like its neighbours.</li>
+<li>Record every flag with the value used and what it buys. If it exists because of a measurement,
+   put the number in the notes.</li>
+<li>Log incidents with date and build. That is what makes the file a playbook.</li>
+<li>Add it to the rig roster.</li>
+<li><code>python3 site/build.py</code>. The build fails on a broken link, an orphan page or a missing anchor.</li>
+</ol>
+<h2 id="publishing">Publishing</h2>
+<pre><code class="language-bash">python3 tools/refresh_prs.py    # PR state snapshot, needs a token
+python3 site/build.py           # generate + audit site/public/
+tools/publish.sh                # push to gh-pages
+</code></pre>
+<p><code>site/public/</code> is disposable. Every model page is rebuilt from <code>cards/</code>, so a fact changes in the
+card or in <code>knowledge/</code>, never in the output.</p></div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

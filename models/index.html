@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model catalogue · llm-playbooks</title>
+<meta name="description" content="81 deployed model entries across three rigs, filterable by rig, engine, capability, quant, scale and context, with prompt-processing and decode numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Model catalogue · llm-playbooks">
+<meta property="og:description" content="81 deployed model entries across three rigs, filterable by rig, engine, capability, quant, scale and context, with prompt-processing and decode numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">catalogue</span>
+<h1>Entries</h1>
+<p class="lede">One row per deployed llama-swap entry. The same weights appear more than once when
+quant, KV dtype or context was the point, so compare rows, not names. A dash means it was never
+benched.</p>
+
+<div class="filters">
+  <div class="filter-row">
+    <input class="search" data-search type="search" placeholder="search model, quant, rig, type…" aria-label="Search entries">
+    <button class="chip" data-clear>clear</button>
+  </div>
+  <div class="filter-row"><span class="filter-label">Rig</span><button class="chip" data-group="rig" data-value="intel-arc-pro-b70-sycl" aria-pressed="false">Arc B70<span class="n"></span></button><button class="chip" data-group="rig" data-value="nvidia-rtx-pro-5000-48gb-cuda" aria-pressed="false">RTX PRO 5000<span class="n"></span></button><button class="chip" data-group="rig" data-value="apple-m4-max-128gb-unified" aria-pressed="false">M4 Max<span class="n"></span></button></div><div class="filter-row"><span class="filter-label">Engine</span><button class="chip" data-group="eng" data-value="llamacpp" aria-pressed="false">llama.cpp<span class="n"></span></button><button class="chip" data-group="eng" data-value="vllm" aria-pressed="false">vLLM<span class="n"></span></button><button class="chip" data-group="eng" data-value="mlx" aria-pressed="false">MLX<span class="n"></span></button><button class="chip" data-group="eng" data-value="applefm" aria-pressed="false">Apple FM<span class="n"></span></button><button class="chip" data-group="eng" data-value="other" aria-pressed="false">other<span class="n"></span></button></div><div class="filter-row"><span class="filter-label">Capability</span><button class="chip" data-group="feat" data-value="vision" aria-pressed="false">Vision<span class="n"></span></button><button class="chip" data-group="feat" data-value="moe" aria-pressed="false">MoE<span class="n"></span></button><button class="chip" data-group="feat" data-value="mtp" aria-pressed="false">MTP<span class="n"></span></button><button class="chip" data-group="feat" data-value="thinking" aria-pressed="false">Reasoning<span class="n"></span></button><button class="chip" data-group="feat" data-value="uncensored" aria-pressed="false">Uncensored<span class="n"></span></button><button class="chip" data-group="feat" data-value="image" aria-pressed="false">Image gen<span class="n"></span></button></div><div class="filter-row"><span class="filter-label">Quant</span><button class="chip" data-group="q" data-value="Q8" aria-pressed="false">Q8<span class="n"></span></button><button class="chip" data-group="q" data-value="BF16" aria-pressed="false">BF16/FP16<span class="n"></span></button><button class="chip" data-group="q" data-value="Q6" aria-pressed="false">Q6<span class="n"></span></button><button class="chip" data-group="q" data-value="Q4" aria-pressed="false">Q4<span class="n"></span></button><button class="chip" data-group="q" data-value="Q2" aria-pressed="false">Q2<span class="n"></span></button><button class="chip" data-group="q" data-value="IQ3" aria-pressed="false">IQ3<span class="n"></span></button><button class="chip" data-group="q" data-value="IQ2" aria-pressed="false">IQ2<span class="n"></span></button><button class="chip" data-group="q" data-value="IQ4" aria-pressed="false">IQ4<span class="n"></span></button><button class="chip" data-group="q" data-value="GPTQ" aria-pressed="false">GPTQ<span class="n"></span></button><button class="chip" data-group="q" data-value="NVFP4" aria-pressed="false">NVFP4<span class="n"></span></button><button class="chip" data-group="q" data-value="MLX" aria-pressed="false">MLX<span class="n"></span></button><button class="chip" data-group="q" data-value="other" aria-pressed="false">unlisted<span class="n"></span></button></div><div class="filter-row"><span class="filter-label">Scale</span><button class="chip" data-group="size" data-value="small" aria-pressed="false">≤9B<span class="n"></span></button><button class="chip" data-group="size" data-value="mid" aria-pressed="false">10–30B<span class="n"></span></button><button class="chip" data-group="size" data-value="large" aria-pressed="false">31–70B<span class="n"></span></button><button class="chip" data-group="size" data-value="xl" aria-pressed="false">70B+<span class="n"></span></button><button class="chip" data-group="size" data-value="unknown" aria-pressed="false">unstated<span class="n"></span></button></div><div class="filter-row"><span class="filter-label">Context</span><button class="chip" data-group="ctx" data-value="short" aria-pressed="false">≤32k<span class="n"></span></button><button class="chip" data-group="ctx" data-value="long" aria-pressed="false">33–131k<span class="n"></span></button><button class="chip" data-group="ctx" data-value="huge" aria-pressed="false">131k+<span class="n"></span></button><button class="chip" data-group="ctx" data-value="unknown" aria-pressed="false">unstated<span class="n"></span></button></div>
+</div>
+
+<p class="result-line" data-count></p>
+
+<div class="table-wrap" data-catalogue>
+<table data-sortable>
+  <thead><tr>
+    <th data-sortby data-type="text">Entry</th><th>Rig</th><th>Engine</th><th>Quant</th>
+    <th class="num" data-sortby data-type="number">Ctx</th>
+    <th class="num" data-sortby data-type="number">pp @9k</th>
+    <th class="num" data-sortby data-type="number">tg @9k</th>
+  </tr></thead>
+  <tbody>
+    <tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:IQ2 size:large ctx:huge feat:moe feat:thinking" data-search="btl-4 compact 35b-a3b (iq2_xxs, sycl, f16 kv, in-vram, 262k) btl4-compact intel arc pro b70 (battlemage / xe2, 32 gb) iq2_xxs 2.3 bpw, author quant (9.28 gib) 35.1b total / 2.1b active moe (qwen35moe, 256 experts / 8 active, hybrid attn) | agentic reasoning | text-only arc b70">
+<td class="name" data-val="BTL-4 Compact 35B-A3B (IQ2_XXS, SYCL, F16 KV, in-VRAM, 262k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/btl4-compact/">BTL-4 Compact 35B-A3B (IQ2_XXS, SYCL, F16 KV, in-VRAM, 262k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">IQ2_XXS 2.3 bpw</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q6 size:mid ctx:long feat:moe feat:spec-decode" data-search="gemma 4 26b-a4b (ud-q6_k_xl, sycl, f16 kv, 131k) gemma4-26b intel arc pro b70 (battlemage / xe2, 32 gb) ud-q6_k_xl (20.5 gib) 26b total / 4b active moe (128 experts / 8 active, sliding-window + global attn) | text-only here arc b70">
+<td class="name" data-val="Gemma 4 26B-A4B (UD-Q6_K_XL, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/gemma4-26b/">Gemma 4 26B-A4B (UD-Q6_K_XL, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q6_K_XL</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="1669.0">1,669</td>
+<td class="num tg" data-val="34.7">35</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:small ctx:long feat:moe feat:spec-decode" data-search="glm-4.7 flash (ud-q4_k_xl, sycl, f16 kv, 131k) glm-4.7-flash intel arc pro b70 (battlemage / xe2, 32 gb) ud-q4_k_xl (15.9 gib) gguf size label 64x2.6b, 4 experts active per token moe with mla attention (deepseek2 arch, 64 experts / 4 active, 47 blocks) arc b70">
+<td class="name" data-val="GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/glm-4.7-flash/">GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q4_K_XL</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="383.0">383</td>
+<td class="num tg" data-val="28.8">29</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:xl ctx:long feat:moe" data-search="laguna s 2.1 (118b-a8b moe, q4_k_m, sycl, f16 kv, 65k, n-cpu-moe 46) laguna-s-2.1 intel arc pro b70 (battlemage / xe2, 32 gb) q4_k_m (63.5 gib) 118b total / 8b active moe (laguna arch, 256 experts / 10 active) arc b70">
+<td class="name" data-val="Laguna S 2.1 (118B-A8B MoE, Q4_K_M, SYCL, F16 KV, 65k, n-cpu-moe 46)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/laguna-s-2.1/">Laguna S 2.1 (118B-A8B MoE, Q4_K_M, SYCL, F16 KV, 65k, n-cpu-moe 46)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q4_K_M</td>
+<td class="num" data-val="65536">65,536</td>
+<td class="num " data-val="409.0">409</td>
+<td class="num tg" data-val="13.3">13</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:BF16 size:mid ctx:long feat:vision feat:mtp feat:spec-decode" data-search="orcacyber nano 1.0 (mix-15.7g, sycl, f16 kv, mtp+ngram, vision, 131k) orcacyber-nano-1.0 intel arc pro b70 (battlemage / xe2, 32 gb) mix-15.7g (14.6 gib) + mmproj-f16 (0.86 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp | cybersecurity defense fine-tune arc b70">
+<td class="name" data-val="OrcaCyber Nano 1.0 (Mix-15.7G, SYCL, F16 KV, MTP+ngram, vision, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/orcacyber-nano-1.0/">OrcaCyber Nano 1.0 (Mix-15.7G, SYCL, F16 KV, MTP+ngram, vision, 131k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Mix-15.7G</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:large ctx:long feat:vision feat:moe" data-search="ornith 1.5 35b-a3b (q8_0, sycl, f16 kv, vision, n-cpu-moe 12, 131k) ornith-1.5-35b-a3b intel arc pro b70 (battlemage / xe2, 32 gb) q8_0 (33.5 gib) + mmproj-f16 (0.9 gib) 35b total / 3b active moe (qwen35moe, 256 experts / 8 active, hybrid attn) | vision arc b70">
+<td class="name" data-val="Ornith 1.5 35B-A3B (Q8_0, SYCL, F16 KV, vision, n-cpu-moe 12, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/ornith-1.5-35b-a3b/">Ornith 1.5 35B-A3B (Q8_0, SYCL, F16 KV, vision, n-cpu-moe 12, 131k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="1295.0">1,295</td>
+<td class="num tg" data-val="41.8">42</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:mid ctx:short feat:moe feat:thinking" data-search="param-2 17b-a2.4b thinking (q4_k_m self-quant, sycl, f16 kv, 32k) param2-17b intel arc pro b70 (battlemage / xe2, 32 gb) self-quant q4_k_m (9.8 gib) 17b total / 2.4b active moe (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) | thinking always-on | text-only arc b70">
+<td class="name" data-val="Param-2 17B-A2.4B Thinking (Q4_K_M self-quant, SYCL, F16 KV, 32k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/param2-17b/">Param-2 17B-A2.4B Thinking (Q4_K_M self-quant, SYCL, F16 KV, 32k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q4_K_M</td>
+<td class="num" data-val="32768">32,768</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:mid ctx:short feat:moe feat:thinking" data-search="param-2 17b-a2.4b thinking (q8_0 self-quant, sycl, f16 kv, 32k) param2-17b-q8 intel arc pro b70 (battlemage / xe2, 32 gb) self-quant q8_0 (17.0 gib) 17b total / 2.4b active moe (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) | thinking always-on | text-only arc b70">
+<td class="name" data-val="Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/param2-17b-q8/">Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q8_0</td>
+<td class="num" data-val="32768">32,768</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:mid ctx:long feat:mtp feat:spec-decode" data-search="qwen3.6 27b (ud-q4_k_xl, sycl, f16 kv, mtp, 131k) qwen3.6-27b intel arc pro b70 (battlemage / xe2, 32 gb) ud-q4_k_xl (16.7 gib) 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | mtp | no vision arc b70">
+<td class="name" data-val="Qwen3.6 27B (UD-Q4_K_XL, SYCL, F16 KV, MTP, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.6-27b/">Qwen3.6 27B (UD-Q4_K_XL, SYCL, F16 KV, MTP, 131k)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q4_K_XL</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="1014.0">1,014</td>
+<td class="num tg" data-val="29.7">30</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:mid ctx:long feat:vision feat:mtp feat:spec-decode" data-search="qwen3.8 27b (ud-q4_k_xl, sycl, f16 kv, mtp, vision, 131k) qwen3.8-27b intel arc pro b70 (battlemage / xe2, 32 gb) ud-q4_k_xl (16.7 gib) + mmproj-f16 (0.86 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp arc b70">
+<td class="name" data-val="Qwen3.8 27B (UD-Q4_K_XL, SYCL, F16 KV, MTP, vision, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b/">Qwen3.8 27B (UD-Q4_K_XL, SYCL, F16 KV, MTP, vision, 131k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q4_K_XL</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="1013.0">1,013</td>
+<td class="num tg" data-val="24.0">24</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q6 size:mid ctx:long feat:mtp feat:uncensored feat:spec-decode" data-search="qwen3.8 27b obliterated (q6_k, sycl, q8_0 kv, mtp, abliterated, 131k) qwen3.8-27b-obliterated intel arc pro b70 (battlemage / xe2, 32 gb) q6_k (20.9 gib) 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | abliterated | mtp | no vision arc b70">
+<td class="name" data-val="Qwen3.8 27B OBLITERATED (Q6_K, SYCL, q8_0 KV, MTP, abliterated, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b-obliterated/">Qwen3.8 27B OBLITERATED (Q6_K, SYCL, q8_0 KV, MTP, abliterated, 131k)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill uncensored">Uncensored</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q6_K</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="988.0">988</td>
+<td class="num tg" data-val="43.0">43</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:mid ctx:huge feat:vision feat:mtp feat:uncensored feat:spec-decode" data-search="qwen3.8 27b uncensored — q4_k_m, q8_0 kv, mtp+ngram, 229376, text-only (abliterated) qwen3.8-27b-uncensored intel arc pro b70 (battlemage / xe2, 32 gb) q4_k_m author quant (15.66 gib) 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | abliterated | vision arc b70">
+<td class="name" data-val="Qwen3.8 27B Uncensored — Q4_K_M, q8_0 KV, MTP+ngram, 229376, text-only (abliterated)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b-uncensored/">Qwen3.8 27B Uncensored — Q4_K_M, q8_0 KV, MTP+ngram, 229376, text-only (abliterated)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill uncensored">Uncensored</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q4_K_M author quant</td>
+<td class="num" data-val="229376">229,376</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:vllm q:GPTQ size:mid ctx:long feat:mtp" data-search="qwen3.8 27b (gptq int4 + bf16 mtp4, vllm/xpu) — quality-verified 09-04 qwen3.8-27b-vllm intel arc pro b70 (battlemage / xe2, 32 gb) self-quant gptq int4 g128, mtp tensors held bf16 (19 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | mtp4 | no vision arc b70">
+<td class="name" data-val="Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-27b-vllm/">Qwen3.8 27B (GPTQ INT4 + BF16 MTP4, vLLM/XPU) — quality-verified 09-04</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">vLLM</td>
+<td class="mono">self-quant GPTQ INT4 g128</td>
+<td class="num" data-val="102400">102,400</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:IQ4 size:xl ctx:long feat:moe" data-search="qwen3.8 flash next — gsq-rco coder (expert-pruned 256/512, sycl, text-only, 128k) qwen3.8-flash-next-gsq-rco intel arc pro b70 (battlemage / xe2, 32 gb) gsq-rco mixed iq4_nl/iq2_s/iq3_xxs/bf16 (iq1_m tier name; zero iq1_m tensors); 29.6 gb weights + 28.8 gb disk-backed n-gram shard 176.9b original / ~6b active; 50% routed experts removed expert-pruned moe (qwen4exp, 256 of 512 routed experts/layer, 10 active + shared, qsa/gdn) | code/agentic arc b70">
+<td class="name" data-val="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512, SYCL, text-only, 128k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwen3.8-flash-next-gsq-rco/">Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512, SYCL, text-only, 128k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:uncensored" data-search="qwythos-9b (q8_0, sycl, f16 kv, thinking — reasoning, no tools, 131k) qwythos-think intel arc pro b70 (battlemage / xe2, 32 gb) self-converted q8_0 (9.1 gb) 9b total / 9b active (dense) dense hybrid (qwen3_5) | abliterated (claude-mythos) | thinking — no tools arc b70">
+<td class="name" data-val="Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwythos-think/">Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-converted Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:uncensored" data-search="qwythos-9b (q8_0, sycl, f16 kv, non-thinking — agent tools, 131k) qwythos-tools intel arc pro b70 (battlemage / xe2, 32 gb) self-converted q8_0 (9.1 gb) 9b total / 9b active (dense) dense hybrid (qwen3_5) | abliterated (claude-mythos) | non-thinking agent-tools arc b70">
+<td class="name" data-val="Qwythos-9B (Q8_0, SYCL, F16 KV, non-thinking — agent tools, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/qwythos-tools/">Qwythos-9B (Q8_0, SYCL, F16 KV, non-thinking — agent tools, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-converted Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:BF16 size:small ctx:long feat:thinking" data-search="spark x2.5 4b (bf16, sycl, f16 kv, 131k) spark-2.5-4b intel arc pro b70 (battlemage / xe2, 32 gb) bf16 (8.23 gib) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on arc b70">
+<td class="name" data-val="Spark X2.5 4B (BF16, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/spark-2.5-4b/">Spark X2.5 4B (BF16, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">BF16</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="1490.4">1,490</td>
+<td class="num tg" data-val="38.9">39</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:uncensored" data-search="uncensored spark x2.5 4b (bf16, sycl, f16 kv, 131k) spark-2.5-4b-uncensored intel arc pro b70 (battlemage / xe2, 32 gb) q8_0, author quant (4.73 gb) — note: this host&#x27;s spark-2.5-4b sibling is bf16, so quant is a confound in any a/b here 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on arc b70">
+<td class="name" data-val="UNCENSORED Spark X2.5 4B (BF16, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/spark-2.5-4b-uncensored/">UNCENSORED Spark X2.5 4B (BF16, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:BF16 size:small ctx:long feat:thinking" data-search="spark x2.6 4b (bf16, sycl, f16 kv, 131k) spark-2.6-4b intel arc pro b70 (battlemage / xe2, 32 gb) bf16 (8.23 gb) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on arc b70">
+<td class="name" data-val="Spark X2.6 4B (BF16, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/spark-2.6-4b/">Spark X2.6 4B (BF16, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">BF16</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q8 size:small ctx:long feat:thinking" data-search="spark x2.6 4b pentester (q8_0, sycl, f16 kv, 131k) spark-x-pentester-2.6-4b intel arc pro b70 (battlemage / xe2, 32 gb) q8_0, self-converted from the pinned bf16 (4.1 gb) 4b dense hybrid attention (1 full + 3 swa per group) | trained thinking-off arc b70">
+<td class="name" data-val="Spark X2.6 4B Pentester (Q8_0, SYCL, F16 KV, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/spark-x-pentester-2.6-4b/">Spark X2.6 4B Pentester (Q8_0, SYCL, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:mid ctx:long feat:vision feat:mtp feat:spec-decode" data-search="swift qwen3.8 27b (q4_k_m, sycl, f16 kv, mtp+ngram, vision, 131k) swift-qwen3.8-27b intel arc pro b70 (battlemage / xe2, 32 gb) q4_k_m (16.8 gib) + mmproj-f16 (0.86 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp arc b70">
+<td class="name" data-val="Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/swift-qwen3.8-27b/">Swift Qwen3.8 27B (Q4_K_M, SYCL, F16 KV, MTP+ngram, vision, 131k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q4_K_M</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:intel-arc-pro-b70-sycl eng:llamacpp q:Q4 size:large ctx:long feat:moe" data-search="thomson 1.0 small (q4_k_m, sycl, f16 kv, in-vram, 131k) thomson-1.0-small intel arc pro b70 (battlemage / xe2, 32 gb) self-converted q4_k_m (~20.5 gib) 35b total / 3b active moe (qwen3_5_moe, 256 experts / 8 active, hybrid attn) | no vision here arc b70">
+<td class="name" data-val="Thomson 1.0 Small (Q4_K_M, SYCL, F16 KV, in-VRAM, 131k)"><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/thomson-1.0-small/">Thomson 1.0 Small (Q4_K_M, SYCL, F16 KV, in-VRAM, 131k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">Arc B70</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-converted Q4_K_M</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="2081.0">2,081</td>
+<td class="num tg" data-val="80.6">81</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:vision feat:moe feat:spec-decode" data-search="btl-4 35b (q8_0 gguf + vision, ornith-1.0-35b fine-tune) btl4-35b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-quant q8_0 (~37 gb) + mmproj-f16 (0.9 gb) 35b total (256 experts x 8 active, 2 kv heads) moe (qwen3_5_moe trunk of ornith-1.0-35b) | full fine-tune | vision rtx pro 5000">
+<td class="name" data-val="BTL-4 35B (Q8_0 GGUF + vision, Ornith-1.0-35B fine-tune)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/btl4-35b/">BTL-4 35B (Q8_0 GGUF + vision, Ornith-1.0-35B fine-tune)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q8_0</td>
+<td class="num" data-val="200000">200,000</td>
+<td class="num " data-val="6627.0">6,627</td>
+<td class="num tg" data-val="142.0">142</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:IQ2 size:large ctx:huge feat:moe feat:thinking" data-search="btl-4 compact 35b-a3b (iq2_xxs 2.3 bpw, author quant, 262k) btl4-compact nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) iq2_xxs 2.3 bpw, author quant (9.28 gib) 35.1b total / 2.1b active moe (qwen35moe, 256 experts / 8 active, hybrid attn) | agentic reasoning | text-only rtx pro 5000">
+<td class="name" data-val="BTL-4 Compact 35B-A3B (IQ2_XXS 2.3 bpw, author quant, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/btl4-compact/">BTL-4 Compact 35B-A3B (IQ2_XXS 2.3 bpw, author quant, 262k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">IQ2_XXS 2.3 bpw</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q4 size:xl ctx:huge feat:moe feat:thinking" data-search="cyber-frost-3.8 (blackfrost security fine-tune of flash-next, self-quant q4_k_m, 262k) cyber-frost-3.8 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-quant q4_k_m (110.96 gib) — not unsloth ud; no imatrix ~180b total / ~6b active sparse moe (gated deltanet 3:1 + qsa sparse attention budget 2048; 512 experts top-10 + shared + 51b n-gram ple embedding table) | security fine-tune | text-only rtx pro 5000">
+<td class="name" data-val="CYBER-FROST-3.8 (Blackfrost security fine-tune of Flash-Next, self-quant Q4_K_M, 262K)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/cyber-frost-3.8/">CYBER-FROST-3.8 (Blackfrost security fine-tune of Flash-Next, self-quant Q4_K_M, 262K)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q4_K_M</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:NVFP4 size:xl ctx:long feat:moe feat:thinking" data-search="edge0 145b (nvfp4 native, edge0-strata engine, 131k) edge0-145b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) native-trained nvfp4 (47.8 gib expert pool; fp8 ple table ssd-read; pack ~105 gib total) 145b total / 10.1b active latent sparse moe (48 layers, 512 experts / 10 routed + 1 shared, latent width 1792, hybrid qsa attention + fp8 ple n-gram table) | thinking default-on | text-only rtx pro 5000">
+<td class="name" data-val="Edge0 145B (NVFP4 native, edge0-strata engine, 131k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/edge0-145b/">Edge0 145B (NVFP4 native, edge0-strata engine, 131k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">native-trained NVFP4</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:Q4 size:unknown ctx:unknown feat:image" data-search="flux.1-dev nsfw (q4_k_s gguf) flux1-dev-nsfw nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q4_k_s gguf diffusion + clip_l + t5xxl encoders  image generation (flux.1-dev) — mature nsfw lora ecosystem rtx pro 5000">
+<td class="name" data-val="FLUX.1-dev NSFW (Q4_K_S GGUF)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/flux1-dev-nsfw/">FLUX.1-dev NSFW (Q4_K_S GGUF)</a>
+  <div class="tag-row"><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">Q4_K_S GGUF diffusion + clip_l + t5xxl encoders</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:Q4 size:unknown ctx:unknown feat:uncensored feat:image" data-search="flux.2-dev (q4_k_s gguf) flux2-dev nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q4_k_s gguf diffusion + mistral-small-3.2-24b llm text encoder  image generation (flux.2-dev diffusion) — highest-quality flux.2, uncensored base rtx pro 5000">
+<td class="name" data-val="FLUX.2-dev (Q4_K_S GGUF)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/flux2-dev/">FLUX.2-dev (Q4_K_S GGUF)</a>
+  <div class="tag-row"><span class="pill uncensored">Uncensored</span><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">Q4_K_S GGUF diffusion + Mistral-Small-3.2-24B LLM text encoder</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:other size:small ctx:unknown feat:image" data-search="flux.2-klein-9b (gguf) flux2-klein-9b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gguf diffusion + qwen3-8b llm text encoder  image generation (flux.2-klein) — faster, lower vram than flux2-dev rtx pro 5000">
+<td class="name" data-val="FLUX.2-klein-9B (GGUF)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/flux2-klein-9b/">FLUX.2-klein-9B (GGUF)</a>
+  <div class="tag-row"><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">GGUF diffusion + Qwen3-8B LLM text encoder</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:moe feat:spec-decode" data-search="gemma 4 26b a4b (ud-q8_k_xl gguf) gemma4-26b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q8_k_xl 26b total / 4b active moe (gemma-4 a4b) rtx pro 5000">
+<td class="name" data-val="Gemma 4 26B A4B (UD-Q8_K_XL GGUF)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/gemma4-26b/">Gemma 4 26B A4B (UD-Q8_K_XL GGUF)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q8_K_XL</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="8666.0">8,666</td>
+<td class="num tg" data-val="126.6">127</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:mtp feat:moe" data-search="gemma 4 31b-it — ud-q8_k_xl, q8_0 kv, 200000, no spec decode (long-ctx sibling of gemma4-31b-mtp) gemma4-31b-200k-nospec nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q8_k_xl  moe (gemma-4) | long-context variant of gemma4-31b-mtp — no mtp, no spec decode rtx pro 5000">
+<td class="name" data-val="Gemma 4 31B-it — UD-Q8_K_XL, Q8_0 KV, 200000, NO spec decode (long-ctx sibling of gemma4-31b-mtp)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/gemma4-31b-200k-nospec/">Gemma 4 31B-it — UD-Q8_K_XL, Q8_0 KV, 200000, NO spec decode (long-ctx sibling of gemma4-31b-mtp)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q8_K_XL</td>
+<td class="num" data-val="200000">200,000</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:mtp feat:moe feat:thinking feat:spec-decode" data-search="gemma 4 31b-it — ud-q8_k_xl, q8_0 kv, 163840, mtp+ngram draft gemma4-31b-mtp nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q8_k_xl + mtp-drafter.gguf 31b total moe (gemma-4) | mtp speculative (~1.4x decode) | reasoning tiers rtx pro 5000">
+<td class="name" data-val="Gemma 4 31B-it — UD-Q8_K_XL, Q8_0 KV, 163840, MTP+ngram draft"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/gemma4-31b-mtp/">Gemma 4 31B-it — UD-Q8_K_XL, Q8_0 KV, 163840, MTP+ngram draft</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q8_K_XL + mtp-drafter.gguf</td>
+<td class="num" data-val="163840">163,840</td>
+<td class="num " data-val="2016.0">2,016</td>
+<td class="num tg" data-val="48.0">48</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:moe feat:spec-decode" data-search="glm-4.7 flash (ud-q8_k_xl gguf) glm-4.7-flash nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q8_k_xl (35.6 gb) 30b total / 3b active moe with mla attention (deepseek2 arch) rtx pro 5000">
+<td class="name" data-val="GLM-4.7 Flash (UD-Q8_K_XL GGUF)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/glm-4.7-flash/">GLM-4.7 Flash (UD-Q8_K_XL GGUF)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q8_K_XL</td>
+<td class="num" data-val="202752">202,752</td>
+<td class="num " data-val="5393.0">5,393</td>
+<td class="num tg" data-val="101.0">101</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:moe feat:thinking feat:spec-decode" data-search="laguna xs 2.1 (33b-a3b moe, q8_0, 262k) laguna-xs-2.1 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-quant q8_0 (33 gb) 33b total / 3b active moe (laguna arch; 30/40 layers sliding-window @512) | reasoning rtx pro 5000">
+<td class="name" data-val="Laguna XS 2.1 (33B-A3B MoE, Q8_0, 262K)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/laguna-xs-2.1/">Laguna XS 2.1 (33B-A3B MoE, Q8_0, 262K)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="8451.0">8,451</td>
+<td class="num tg" data-val="148.0">148</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:BF16 size:large ctx:unknown feat:image" data-search="minimax-h3 (video+audio, t2va/fl2va, int8 + group offload) minimax-h3 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) int8 weight-only (transformer + qwen3-vl conditioner), bf16 elsewhere 33b dense single-stream transformer (~13b of it cacheable adaln, not loaded for inference) joint video+audio diffusion (minimaxh3modularpipeline; one packed sequence, two schedulers) | t2va + fl2va rtx pro 5000">
+<td class="name" data-val="MiniMax-H3 (video+audio, t2va/fl2va, int8 + group offload)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/minimax-h3/">MiniMax-H3 (video+audio, t2va/fl2va, int8 + group offload)</a>
+  <div class="tag-row"><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">int8 weight-only</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:other size:large ctx:unknown feat:image" data-search="minimax-h3 (video+audio, ref2va omni-references, int8 + group offload) minimax-h3-ref nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) int8 weight-only (transformer_ref + qwen3-vl conditioner) 33b dense single-stream transformer (transformer_ref partition) joint video+audio diffusion (minimaxh3modularpipeline) | ref2va omni-reference partition rtx pro 5000">
+<td class="name" data-val="MiniMax-H3 (video+audio, ref2va omni-references, int8 + group offload)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/minimax-h3-ref/">MiniMax-H3 (video+audio, ref2va omni-references, int8 + group offload)</a>
+  <div class="tag-row"><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">int8 weight-only</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:vision feat:spec-decode" data-search="muse glimmer 30b (q8_0 gguf, vision + dflash, 262k) muse-glimmer-30b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 (27.6 gb) + mmproj-q8_0 (1.9 gb) + dflash-kquant drafter (1.5 gb) 29.6b dense + vit-g/14 perception encoder ~1.8b (50 layers, 4096 visual tokens/image) dense multimodal (muse-glimmer: 52 layers, 32q/2kv gqa 16:1, hybrid [local,local,local,global] sliding-window 2048 — only 13/52 layers global) rtx pro 5000">
+<td class="name" data-val="Muse Glimmer 30B (Q8_0 GGUF, vision + DFlash, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/muse-glimmer-30b/">Muse Glimmer 30B (Q8_0 GGUF, vision + DFlash, 262k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2316.0">2,316</td>
+<td class="num tg" data-val="88.0">88</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:BF16 size:mid ctx:huge feat:vision feat:mtp feat:spec-decode" data-search="orcacyber nano 1.0 (mix-15.7g gguf, mtp, vision, 262k) orcacyber-nano-1.0 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) mix-15.7g (14.6 gib) + mmproj-f16 (0.86 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp | cybersecurity defense fine-tune rtx pro 5000">
+<td class="name" data-val="OrcaCyber Nano 1.0 (Mix-15.7G GGUF, MTP, vision, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/orcacyber-nano-1.0/">OrcaCyber Nano 1.0 (Mix-15.7G GGUF, MTP, vision, 262k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Mix-15.7G</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:moe feat:spec-decode" data-search="ornith 1.0 35b (q8_0 gguf, 200k ctx) ornith-1.0-35b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 35b total moe (qwen3_5_moe, 40 layers, 256 experts x 8 active, 2 kv heads — heavy gqa) rtx pro 5000">
+<td class="name" data-val="Ornith 1.0 35B (Q8_0 GGUF, 200k ctx)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/ornith-1.0-35b/">Ornith 1.0 35B (Q8_0 GGUF, 200k ctx)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="200000">200,000</td>
+<td class="num " data-val="6578.0">6,578</td>
+<td class="num tg" data-val="142.0">142</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:vision feat:moe" data-search="ornith 1.5 35b-a3b (q8_0 gguf + vision, 262k ctx) ornith-1.5-35b-a3b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 (37.8 gb) + mmproj-f16 (0.9 gb) 35b total / 3b active moe (qwen3_5_moe, 40 layers, hybrid 3:1 linear/full-attn, 256 experts x 8 active, 2 kv heads) | vision rtx pro 5000">
+<td class="name" data-val="Ornith 1.5 35B-A3B (Q8_0 GGUF + vision, 262k ctx)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/ornith-1.5-35b-a3b/">Ornith 1.5 35B-A3B (Q8_0 GGUF + vision, 262k ctx)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="6578.0">6,578</td>
+<td class="num tg" data-val="144.9">145</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:small ctx:huge feat:vision" data-search="ornith 1.5 9b (q8_0 gguf + vision, 262k ctx) ornith-1.5-9b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 (9.1 gb) + mmproj-f16 (0.86 gb) 9b total / 9b active (dense) dense hybrid (qwen3_5, 32 layers, full-attn every 4th -&gt; 8 kv layers x 4 kv heads) | vision rtx pro 5000">
+<td class="name" data-val="Ornith 1.5 9B (Q8_0 GGUF + vision, 262k ctx)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/ornith-1.5-9b/">Ornith 1.5 9B (Q8_0 GGUF + vision, 262k ctx)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="7268.0">7,268</td>
+<td class="num tg" data-val="93.5">94</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:short feat:moe feat:thinking" data-search="param-2 17b-a2.4b thinking (q8_0 self-quant, cuda, f16 kv, 32k) param2-17b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-quant q8_0 (17.2 gib) 17b total / 2.4b active moe (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) | thinking always-on | text-only rtx pro 5000">
+<td class="name" data-val="Param-2 17B-A2.4B Thinking (Q8_0 self-quant, CUDA, F16 KV, 32k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/param2-17b/">Param-2 17B-A2.4B Thinking (Q8_0 self-quant, CUDA, F16 KV, 32k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q8_0</td>
+<td class="num" data-val="32768">32,768</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:BF16 size:mid ctx:short feat:moe feat:thinking" data-search="param-2 17b-a2.4b thinking (f16, cuda, f16 kv, 32k) param2-17b-f16 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) f16 (34.3 gib) 17b total / 2.4b active moe (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) | thinking always-on | text-only rtx pro 5000">
+<td class="name" data-val="Param-2 17B-A2.4B Thinking (F16, CUDA, F16 KV, 32k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/param2-17b-f16/">Param-2 17B-A2.4B Thinking (F16, CUDA, F16 KV, 32k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">F16</td>
+<td class="num" data-val="32768">32,768</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:BF16 size:small ctx:unknown feat:image" data-search="qwen-image-2.1 (bf16) qwen-image-2.1 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) bf16 safetensors diffusion + qwen3-vl-8b-instruct q8_0 text encoder  image generation (qwen-image-2.1 dit, 7b) — unified t2i, native rgba transparency rtx pro 5000">
+<td class="name" data-val="Qwen-Image-2.1 (bf16)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen-image-2.1/">Qwen-Image-2.1 (bf16)</a>
+  <div class="tag-row"><span class="pill image">Image</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">bf16 safetensors diffusion + Qwen3-VL-8B-Instruct Q8_0 text encoder</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:BF16 size:small ctx:unknown" data-search="qwen-image-2.1 edit (bf16) qwen-image-2.1-edit nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) bf16 safetensors diffusion + qwen3-vl-8b-instruct q8_0 + f16 mmproj  image editing (qwen-image-2.1 dit, 7b) — reference-image editing rtx pro 5000">
+<td class="name" data-val="Qwen-Image-2.1 Edit (bf16)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen-image-2.1-edit/">Qwen-Image-2.1 Edit (bf16)</a>
+  <div class="tag-row"></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">bf16 safetensors diffusion + Qwen3-VL-8B-Instruct Q8_0 + F16 mmproj</td>
+<td class="num" data-val="">–</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:mtp feat:spec-decode" data-search="qwen3.6 27b — q8_0 weights, f16 kv, 262k, mtp draft qwen3.6-27b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 27b total / 27b active (dense) dense hybrid (qwen35 trunk) | mtp speculative rtx pro 5000">
+<td class="name" data-val="Qwen3.6 27B — Q8_0 weights, F16 KV, 262k, MTP draft"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-27b/">Qwen3.6 27B — Q8_0 weights, F16 KV, 262k, MTP draft</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:long feat:mtp feat:spec-decode" data-search="qwen3.6 27b — q8_0, kv f16, 131k, mtp — co-residency fidelity arm qwen3.6-27b-131k nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 27b total / 27b active (dense) dense hybrid (qwen35 trunk) | mtp speculative rtx pro 5000">
+<td class="name" data-val="Qwen3.6 27B — Q8_0, KV F16, 131k, MTP — co-residency fidelity arm"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-27b-131k/">Qwen3.6 27B — Q8_0, KV F16, 131k, MTP — co-residency fidelity arm</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:long feat:mtp feat:spec-decode" data-search="qwen3.6 27b — q8_0, kv q8_0, 131k, mtp — co-residency coordinator arm qwen3.6-27b-131k-q8kv nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 27b total / 27b active (dense) dense hybrid (qwen35 trunk) | mtp speculative rtx pro 5000">
+<td class="name" data-val="Qwen3.6 27B — Q8_0, KV q8_0, 131k, MTP — co-residency coordinator arm"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-27b-131k-q8kv/">Qwen3.6 27B — Q8_0, KV q8_0, 131k, MTP — co-residency coordinator arm</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:mtp feat:spec-decode" data-search="qwen3.6 27b — q8_0, kv q8_0, 200k, mtp — co-residency coordinator arm (production) qwen3.6-27b-200k-q8kv nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 27b total / 27b active (dense) dense hybrid (qwen35 trunk) | mtp speculative rtx pro 5000">
+<td class="name" data-val="Qwen3.6 27B — Q8_0, KV q8_0, 200k, MTP — co-residency coordinator arm (production)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-27b-200k-q8kv/">Qwen3.6 27B — Q8_0, KV q8_0, 200k, MTP — co-residency coordinator arm (production)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="204800">204,800</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:vision feat:uncensored feat:spec-decode" data-search="qwen3.6 27b uncensored (davidau heretic, q8 + vision) qwen3.6-27b-uncensored nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 + mmproj-f16 27b total / 27b active (dense) dense hybrid (qwen35 trunk) | abliterated | vision rtx pro 5000">
+<td class="name" data-val="Qwen3.6 27B Uncensored (DavidAU Heretic, Q8 + vision)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-27b-uncensored/">Qwen3.6 27B Uncensored (DavidAU Heretic, Q8 + vision)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill uncensored">Uncensored</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0 + mmproj-F16</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2293.0">2,293</td>
+<td class="num tg" data-val="32.0">32</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q4 size:large ctx:huge feat:moe feat:spec-decode" data-search="qwen3.6 35b-a3b — ud-q4_k_m weights, f16 kv, 204800 qwen3.6-35b-a3b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q4_k_m 35b total / 3b active moe (qwen3_5_moe) rtx pro 5000">
+<td class="name" data-val="Qwen3.6 35B-A3B — UD-Q4_K_M weights, F16 KV, 204800"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-35b-a3b/">Qwen3.6 35B-A3B — UD-Q4_K_M weights, F16 KV, 204800</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q4_K_M</td>
+<td class="num" data-val="204800">204,800</td>
+<td class="num " data-val="6530.0">6,530</td>
+<td class="num tg" data-val="168.0">168</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:huge feat:moe feat:spec-decode" data-search="qwen3.6 35b-a3b — q8_0 weights, f16 kv, 204800 (q8-weight variant of qwen3.6-35b-a3b) qwen3.6-35b-a3b-q8 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 (35 gb) 35b total / 3b active moe (qwen3_5_moe) | q8-weights variant rtx pro 5000">
+<td class="name" data-val="Qwen3.6 35B-A3B — Q8_0 weights, F16 KV, 204800 (Q8-weight variant of qwen3.6-35b-a3b)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.6-35b-a3b-q8/">Qwen3.6 35B-A3B — Q8_0 weights, F16 KV, 204800 (Q8-weight variant of qwen3.6-35b-a3b)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="204800">204,800</td>
+<td class="num " data-val="6530.0">6,530</td>
+<td class="num tg" data-val="136.0">136</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:vision feat:mtp feat:spec-decode" data-search="qwen3.8 27b (ud-q8_k_xl gguf, mtp, vision, 262k) qwen3.8-27b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q8_k_xl (30 gb) + mmproj-f16 (0.9 gb) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp rtx pro 5000">
+<td class="name" data-val="Qwen3.8 27B (UD-Q8_K_XL GGUF, MTP, vision, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-27b/">Qwen3.8 27B (UD-Q8_K_XL GGUF, MTP, vision, 262k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q8_K_XL</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2193.0">2,193</td>
+<td class="num tg" data-val="42.0">42</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:IQ3 size:mid ctx:huge feat:vision feat:mtp feat:spec-decode" data-search="qwen3.8 27b gsq-rco iq3_s (mtp, vision, 262k) — quant a/b qwen3.8-27b-gsq nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco iq3_s-mtp (12.1 gb) + mmproj-bf16 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | vision | mtp rtx pro 5000">
+<td class="name" data-val="Qwen3.8 27B GSQ-RCO IQ3_S (MTP, vision, 262k) — quant A/B"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-27b-gsq/">Qwen3.8 27B GSQ-RCO IQ3_S (MTP, vision, 262k) — quant A/B</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO IQ3_S-mtp</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2121.0">2,121</td>
+<td class="num tg" data-val="57.4">57</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:vllm q:NVFP4 size:mid ctx:huge feat:vision feat:mtp" data-search="qwen3.8 27b (modelopt nvfp4, vllm, vision, 262k) — quant a/b qwen3.8-27b-nvfp4 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) modelopt nvfp4 (mlp+lm_head 4-bit, fp8 attention; 21.9 gb) 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | vision | no mtp rtx pro 5000">
+<td class="name" data-val="Qwen3.8 27B (ModelOpt NVFP4, vLLM, vision, 262k) — quant A/B"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-27b-nvfp4/">Qwen3.8 27B (ModelOpt NVFP4, vLLM, vision, 262k) — quant A/B</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">vLLM</td>
+<td class="mono">ModelOpt NVFP4</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:vision feat:uncensored feat:spec-decode" data-search="qwen3.8 27b uncensored (self-quant q8_0, vision, 262k) qwen3.8-27b-uncensored nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-quant q8_0 (~30 gb) + mmproj-f16 27b total / 27b active (dense) dense hybrid (qwen35, 48 gdn linear + 16 full-attn) | abliterated | vision rtx pro 5000">
+<td class="name" data-val="Qwen3.8 27B Uncensored (self-quant Q8_0, vision, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-27b-uncensored/">Qwen3.8 27B Uncensored (self-quant Q8_0, vision, 262k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill uncensored">Uncensored</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-quant Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2293.0">2,293</td>
+<td class="num tg" data-val="34.0">34</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q4 size:xl ctx:huge feat:moe" data-search="qwen3.8 flash next (125b-a6b sparse moe, ud-q4_k_xl, 262k) qwen3.8-flash-next nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) ud-q4_k_xl (111 gb) 125b total / 6b active sparse moe (gated deltanet 3:1 + qsa sparse attention budget 2048; 512 experts top-10 + shared + 51b n-gram ple embedding table) rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next (125B-A6B sparse MoE, UD-Q4_K_XL, 262K)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next/">Qwen3.8 Flash Next (125B-A6B sparse MoE, UD-Q4_K_XL, 262K)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">UD-Q4_K_XL</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:IQ4 size:xl ctx:huge feat:moe" data-search="qwen3.8 flash next — gsq-rco coder (expert-pruned 256/512, no draft, 256k) qwen3.8-flash-next-gsq-rco nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco coder — mixed iq4_nl/iq2_s/iq3_xxs/bf16 (iq1_m tier name, zero iq1_m tensors) 176.9b original / ~6b active; 50% routed experts removed expert-pruned moe (qwen4exp; 256 of 512 routed experts/layer) | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512, no draft, 256k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-gsq-rco/">Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512, no draft, 256k)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="2121.0">2,121</td>
+<td class="num tg" data-val="57.4">57</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:IQ4 size:xl ctx:huge feat:mtp feat:moe feat:spec-decode" data-search="qwen3.8 flash next — gsq-rco coder (expert-pruned 256/512) + mtp n4 (256k) qwen3.8-flash-next-gsq-rco-mtp nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco coder — mixed iq4_nl/iq2_s/iq3_xxs/bf16 (iq1_m tier name, zero iq1_m tensors) + q4_k_m draft head (2.79 gb) 176.9b original / ~6b active; 50% routed experts removed expert-pruned moe (qwen4exp; 256 of 512 routed experts/layer) | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-gsq-rco-mtp/">Qwen3.8 Flash Next — GSQ-RCO CODER (expert-PRUNED 256/512) + MTP n4 (256k)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Coder — mixed IQ4_NL/IQ2_S/IQ3_XXS/BF16</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q2 size:xl ctx:huge feat:moe" data-search="qwen3.8 flash next — q2_0 unpruned (all 512 experts, no draft, 256k max ctx) qwen3.8-flash-next-q2-0 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco q2_0 2.40 bpw (unpruned, all 512 experts) 176.9b total / ~6b active sparse moe (qwen4exp; all 512 routed experts, 10 active) | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — Q2_0 UNPRUNED (all 512 experts, no draft, 256k max ctx)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-q2-0/">Qwen3.8 Flash Next — Q2_0 UNPRUNED (all 512 experts, no draft, 256k max ctx)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Q2_0 2.40 bpw</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q2 size:xl ctx:huge feat:moe feat:uncensored" data-search="qwen3.8 flash next — q2_0 unpruned abliterated (all 512 experts, no draft, 256k max ctx) qwen3.8-flash-next-q2-0-abliterated nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco q2_0 2.40 bpw abliterated (ista quantisation, orcarouter weights, sc117 transplant) 176.9b total / ~6b active sparse moe (qwen4exp), abliterated via gguf tensor transplant | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — Q2_0 UNPRUNED ABLITERATED (all 512 experts, no draft, 256k max ctx)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-q2-0-abliterated/">Qwen3.8 Flash Next — Q2_0 UNPRUNED ABLITERATED (all 512 experts, no draft, 256k max ctx)</a>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Q2_0 2.40 bpw ABLITERATED</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q2 size:xl ctx:huge feat:mtp feat:moe feat:uncensored feat:spec-decode" data-search="qwen3.8 flash next — q2_0 unpruned abliterated (all 512 experts) + mtp n5 (192k) qwen3.8-flash-next-q2-0-abliterated-mtp nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco q2_0 2.40 bpw abliterated (ista quantisation, orcarouter weights, sc117 transplant) + q4_k_m draft head (2.79 gb) 176.9b total / ~6b active sparse moe (qwen4exp), abliterated via gguf tensor transplant | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — Q2_0 UNPRUNED ABLITERATED (all 512 experts) + MTP n5 (192k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-q2-0-abliterated-mtp/">Qwen3.8 Flash Next — Q2_0 UNPRUNED ABLITERATED (all 512 experts) + MTP n5 (192k)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span><span class="pill uncensored">Uncensored</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Q2_0 2.40 bpw ABLITERATED</td>
+<td class="num" data-val="196608">196,608</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q2 size:xl ctx:huge feat:mtp feat:moe feat:spec-decode" data-search="qwen3.8 flash next — q2_0 unpruned (all 512 experts) + mtp n5 (192k) qwen3.8-flash-next-q2-0-mtp nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) gsq-rco q2_0 2.40 bpw (unpruned, all 512 experts) + q4_k_m draft head (2.79 gb) 176.9b total / ~6b active sparse moe (qwen4exp; all 512 routed experts, 10 active) | text-only rtx pro 5000">
+<td class="name" data-val="Qwen3.8 Flash Next — Q2_0 UNPRUNED (all 512 experts) + MTP n5 (192k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/qwen3.8-flash-next-q2-0-mtp/">Qwen3.8 Flash Next — Q2_0 UNPRUNED (all 512 experts) + MTP n5 (192k)</a>
+  <div class="tag-row"><span class="pill mtp">MTP</span><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">GSQ-RCO Q2_0 2.40 bpw</td>
+<td class="num" data-val="196608">196,608</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:BF16 size:small ctx:huge feat:thinking" data-search="spark x2.5 4b (bf16, cuda, f16 kv, 262k) spark-2.5-4b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) bf16 (8.23 gib) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on rtx pro 5000">
+<td class="name" data-val="Spark X2.5 4B (BF16, CUDA, F16 KV, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-2.5-4b/">Spark X2.5 4B (BF16, CUDA, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">BF16</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="10608.0">10,608</td>
+<td class="num tg" data-val="79.3">79</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:small ctx:huge feat:thinking feat:uncensored" data-search="uncensored spark x2.5 4b (bf16, cuda, f16 kv, 262k) spark-2.5-4b-uncensored nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0, author quant (4.73 gb) — note: this host&#x27;s spark-2.5-4b sibling is bf16, so quant is a confound in any a/b here 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on rtx pro 5000">
+<td class="name" data-val="UNCENSORED Spark X2.5 4B (BF16, CUDA, F16 KV, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-2.5-4b-uncensored/">UNCENSORED Spark X2.5 4B (BF16, CUDA, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:uncensored" data-search="uncensored spark x2.5 4b (q8_0, cuda, f16 kv, 131k) — co-residency worker arm spark-2.5-4b-uncensored-131k nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0, author quant (4.73 gb) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on rtx pro 5000">
+<td class="name" data-val="UNCENSORED Spark X2.5 4B (Q8_0, CUDA, F16 KV, 131k) — co-residency worker arm"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-2.5-4b-uncensored-131k/">UNCENSORED Spark X2.5 4B (Q8_0, CUDA, F16 KV, 131k) — co-residency worker arm</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:BF16 size:small ctx:huge feat:thinking" data-search="spark x2.6 4b (bf16, cuda, f16 kv, 262k) spark-2.6-4b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) bf16 (8.23 gb) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on rtx pro 5000">
+<td class="name" data-val="Spark X2.6 4B (BF16, CUDA, F16 KV, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-2.6-4b/">Spark X2.6 4B (BF16, CUDA, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">BF16</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:small ctx:huge feat:thinking feat:spec-decode" data-search="spark x2.6 4b pentester (q8_0, cuda, f16 kv, 262k) spark-x-pentester-2.6-4b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0, self-converted from the pinned bf16 (4.1 gb) 4b dense hybrid attention (1 full + 3 swa per group) | trained thinking-off rtx pro 5000">
+<td class="name" data-val="Spark X2.6 4B Pentester (Q8_0, CUDA, F16 KV, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-x-pentester-2.6-4b/">Spark X2.6 4B Pentester (Q8_0, CUDA, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:spec-decode" data-search="spark x2.6 4b pentester (q8_0, f16 kv, 131k) — co-residency worker arm spark-x-pentester-2.6-4b-131k nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0, self-converted from the pinned bf16 (4.1 gb) 4b dense hybrid attention (1 full + 3 swa per group) | trained thinking-off rtx pro 5000">
+<td class="name" data-val="Spark X2.6 4B Pentester (Q8_0, F16 KV, 131k) — co-residency worker arm"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/spark-x-pentester-2.6-4b-131k/">Spark X2.6 4B Pentester (Q8_0, F16 KV, 131k) — co-residency worker arm</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:mid ctx:huge feat:vision feat:mtp feat:spec-decode" data-search="swift qwen3.8 27b (q8_0 gguf, mtp, vision, 262k) swift-qwen3.8-27b nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) q8_0 (27.1 gib) + mmproj-f16 (0.9 gib) 27b total / 27b active (dense) dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision | mtp rtx pro 5000">
+<td class="name" data-val="Swift Qwen3.8 27B (Q8_0 GGUF, MTP, vision, 262k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/swift-qwen3.8-27b/">Swift Qwen3.8 27B (Q8_0 GGUF, MTP, vision, 262k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill mtp">MTP</span><span class="pill spec-decode">Spec decode</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="262144">262,144</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:other q:NVFP4 size:mid ctx:long feat:vision feat:thinking" data-search="qwen3.8 27b (modelopt nvfp4, tensorfold) — engine a/b tf-qwen3.8-27b-nvfp4 nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) modelopt nvfp4 (mlp+lm_head 4-bit, fp8 attention; 21.1 gb resident) 27b dense hybrid (48 gated-deltanet linear + 16 full-attn of 64) | vision weights present, not wired rtx pro 5000">
+<td class="name" data-val="Qwen3.8 27B (ModelOpt NVFP4, TensorFold) — engine A/B"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/tf-qwen3.8-27b-nvfp4/">Qwen3.8 27B (ModelOpt NVFP4, TensorFold) — engine A/B</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">other</td>
+<td class="mono">ModelOpt NVFP4</td>
+<td class="num" data-val="65536">65,536</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:nvidia-rtx-pro-5000-48gb-cuda eng:llamacpp q:Q8 size:large ctx:long feat:vision feat:moe" data-search="thomson 1.0 small (q8_0 gguf + vision, f16 kv, 131k) thomson-1.0-small nvidia rtx pro 5000 (blackwell, sm_120, 48 gb) self-converted q8_0 + mmproj-f16 (~0.9 gb) 35b total / 3b active moe (qwen3_5_moe, 40 layers, hybrid 3:1 linear/full-attn, 10 kv layers) | vision | legal/tax/journalism specialist rtx pro 5000">
+<td class="name" data-val="Thomson 1.0 Small (Q8_0 GGUF + vision, F16 KV, 131k)"><a href="/llm-playbooks/models/nvidia-rtx-pro-5000-48gb-cuda/thomson-1.0-small/">Thomson 1.0 Small (Q8_0 GGUF + vision, F16 KV, 131k)</a>
+  <div class="tag-row"><span class="pill vision">Vision</span><span class="pill moe">MoE</span></div></td>
+<td class="mono nowrap">RTX PRO 5000</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">self-converted Q8_0 + mmproj-F16</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="6627.0">6,627</td>
+<td class="num tg" data-val="144.8">145</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:mlx q:MLX size:small ctx:long" data-search="minicpm5-2b (mlx 8-bit, llama arch) minicpm5-2b-mlx-8bit apple m4 max (128 gb unified memory) mlx 8-bit group 64 (8.501 bpw, 2.5 gb) 2.5b dense (llama arch, 42 layers, gqa 16/2) | engine a/b candidate vs minicpm5-2b (gguf) m4 max">
+<td class="name" data-val="MiniCPM5-2B (MLX 8-bit, llama arch)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/MiniCPM5-2B-MLX-8bit/">MiniCPM5-2B (MLX 8-bit, llama arch)</a>
+  <div class="tag-row"></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">MLX</td>
+<td class="mono">MLX 8-bit group 64</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:mlx q:MLX size:small ctx:huge" data-search="spark x2.5 4b (mlx 8-bit, native spark2_5) spark-x2.5-4b-mlx-8bit apple m4 max (128 gb unified memory) mlx 8-bit group 64 (g_proj kept high-precision by quant predicate) 4.1b ple dense | resident (mlx engine build of spark-2.5-4b) m4 max">
+<td class="name" data-val="Spark X2.5 4B (MLX 8-bit, native spark2_5)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/Spark-X2.5-4B-MLX-8bit/">Spark X2.5 4B (MLX 8-bit, native spark2_5)</a>
+  <div class="tag-row"></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">MLX</td>
+<td class="mono">MLX 8-bit group 64</td>
+<td class="num" data-val="1048576">1,048,576</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:mlx q:MLX size:small ctx:huge" data-search="spark x2.6 4b (mlx 8-bit, native spark2_5) spark-x2.6-4b-mlx-8bit apple m4 max (128 gb unified memory) mlx 8-bit group 64 (g_proj kept high-precision by quant predicate) 4.1b ple dense | on-demand (mlx engine build of spark-2.6-4b) m4 max">
+<td class="name" data-val="Spark X2.6 4B (MLX 8-bit, native spark2_5)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/Spark-X2.6-4B-MLX-8bit/">Spark X2.6 4B (MLX 8-bit, native spark2_5)</a>
+  <div class="tag-row"></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">MLX</td>
+<td class="mono">MLX 8-bit group 64</td>
+<td class="num" data-val="1048576">1,048,576</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:applefm q:other size:small ctx:short feat:thinking" data-search="apple foundation model (on-device, macos 27 `fm serve`) fm-system apple m4 max (128 gb unified memory) apple on-device (not user-selectable) undisclosed (apple documents an ~3b on-device model) apple on-device foundation model | no thinking | no tools (accepted, ignored) m4 max">
+<td class="name" data-val="Apple Foundation Model (on-device, macOS 27 `fm serve`)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/fm-system/">Apple Foundation Model (on-device, macOS 27 `fm serve`)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">Apple FM</td>
+<td class="mono">Apple on-device</td>
+<td class="num" data-val="8192">8,192</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:llamacpp q:Q8 size:small ctx:long feat:thinking" data-search="minicpm5-2b (q8_0 gguf, thinking + tools) minicpm5-2b apple m4 max (128 gb unified memory) q8_0, author quant (2.5 gb) 2.5b total / 2.5b active (dense) dense (llama arch, 42 layers, gqa 16/2) | thinking default-on | tools m4 max">
+<td class="name" data-val="MiniCPM5-2B (Q8_0 GGUF, thinking + tools)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/minicpm5-2b/">MiniCPM5-2B (Q8_0 GGUF, thinking + tools)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="131072">131,072</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:llamacpp q:Q8 size:small ctx:long feat:thinking" data-search="spark x2.5 4b (q8_0, metal, f16 kv, 262k) spark-2.5-4b apple m4 max (128 gb unified memory) q8_0, author quant (4.07 gb) — was bf16 to 09-13 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on m4 max">
+<td class="name" data-val="Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.5-4b/">Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="102400">102,400</td>
+<td class="num " data-val="1030.5">1,030</td>
+<td class="num tg" data-val="31.3">31</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:llamacpp q:Q8 size:small ctx:long feat:thinking feat:uncensored" data-search="uncensored spark x2.5 4b (q8_0, metal, f16 kv, 262k) spark-2.5-4b-uncensored apple m4 max (128 gb unified memory) q8_0, author quant (4.73 gb) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on m4 max">
+<td class="name" data-val="UNCENSORED Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.5-4b-uncensored/">UNCENSORED Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="102400">102,400</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:llamacpp q:Q8 size:small ctx:long feat:thinking" data-search="spark x2.6 4b (q8_0, metal, f16 kv, 100k) spark-2.6-4b apple m4 max (128 gb unified memory) q8_0, author quant (4.38 gb) 4b dense hybrid attention (1 full + 3 swa per group) | thinking default-on m4 max">
+<td class="name" data-val="Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.6-4b/">Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="102400">102,400</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr><tr data-entry data-tags="rig:apple-m4-max-128gb-unified eng:llamacpp q:Q8 size:small ctx:long feat:thinking" data-search="spark x2.6 4b pentester (q8_0, metal, f16 kv, 100k) spark-x-pentester-2.6-4b apple m4 max (128 gb unified memory) q8_0, self-converted from the pinned bf16 (4.1 gb) 4b dense hybrid attention (1 full + 3 swa per group) | trained thinking-off m4 max">
+<td class="name" data-val="Spark X2.6 4B Pentester (Q8_0, Metal, F16 KV, 100k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-x-pentester-2.6-4b/">Spark X2.6 4B Pentester (Q8_0, Metal, F16 KV, 100k)</a>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div></td>
+<td class="mono nowrap">M4 Max</td>
+<td class="mono nowrap">llama.cpp</td>
+<td class="mono">Q8_0</td>
+<td class="num" data-val="102400">102,400</td>
+<td class="num " data-val="">–</td>
+<td class="num tg" data-val="">–</td>
+</tr>
+  </tbody>
+</table>
+<p class="empty" data-empty hidden>No entry matches those filters. Drop one.</p>
+</div>
+
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

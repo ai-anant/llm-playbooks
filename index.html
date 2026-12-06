@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-playbooks · self-hosted LLM configs, measured</title>
+<meta name="description" content="Deployed llama-swap configs for llama.cpp, vLLM and MLX across three rigs, with the flags, KV policy and llama-bench numbers for every model entry.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="llm-playbooks · self-hosted LLM configs, measured">
+<meta property="og:description" content="Deployed llama-swap configs for llama.cpp, vLLM and MLX across three rigs, with the flags, KV policy and llama-bench numbers for every model entry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">field notes · local inference</span>
+  <h1>Configs and numbers from three rigs.</h1>
+  <p class="lede">I run llama.cpp, vLLM and MLX behind llama-swap on three machines. Every entry here
+  is the stanza I deploy, the flags it passes, and the llama-bench row it produced.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/llm-playbooks/models/">Browse the entries →</a>
+    <a class="btn" href="/llm-playbooks/benchmarks/">Read the benchmarks</a>
+    <a class="btn" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">Source on GitHub ↗</a>
+  </div>
+</section>
+
+<div class="stats"><div class="stat"><b>81</b><span>deployed configs</span></div><div class="stat"><b>3</b><span>rigs</span></div><div class="stat"><b>28</b><span>with llama-bench rows</span></div><div class="stat"><b>12</b><span>upstream PRs (8 merged)</span></div><div class="stat"><b>68</b><span>flags documented</span></div></div>
+
+<h2>What is in here</h2>
+<div class="grid grid-3"><a class="card" href="/llm-playbooks/models/"><span class="kicker">01 · 81 entries</span><h3>Catalogue</h3><p>Every deployed entry: model, quant, context and the flags it runs.</p></a><a class="card" href="/llm-playbooks/benchmarks/"><span class="kicker">02 · 28 measured entries</span><h3>Benchmarks</h3><p>pp and tg per rig, shallow and near the context limit.</p></a><a class="card" href="/llm-playbooks/flags/"><span class="kicker">03 · 68 flags</span><h3>Flag reference</h3><p>Flags from real stanzas, with the values used.</p></a><a class="card" href="/llm-playbooks/rigs/"><span class="kicker">04 · 3 rigs</span><h3>Hardware</h3><p>Backend, VRAM, gateway settings, macros and roster.</p></a><a class="card" href="/llm-playbooks/tools/"><span class="kicker">05 · 11 tools</span><h3>Stack</h3><p>Engines, gateway and clients around the models.</p></a><a class="card" href="/llm-playbooks/improvements/"><span class="kicker">06 · 12 PRs</span><h3>Upstream work</h3><p>Fixes found here, with the numbers behind them.</p></a></div>
+
+<div class="note">
+  <p><code>pp</code> is prompt processing, <code>tg</code> is decode. Both depend on how full the
+  cache is, so every row states a depth. <a href="/llm-playbooks/method/">Method</a>.</p>
+</div>
+
+<h2>Upstream</h2>
+<p>Deployments find bugs. These went upstream, and the numbers are from the card that found them.</p>
+<div class="pr"><div class="pr-top"><span class="repo">ggml-org/llama.cpp</span><a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30976" rel="noopener">#30976</a><h3>sycl : vectorize reordered-layout dequantization stores (Q4_0, K-quants, IQ3, MXFP4)</h3><span class="pill ok">merged</span></div></div><div class="pr"><div class="pr-top"><span class="repo">ggml-org/llama.cpp</span><a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30606" rel="noopener">#30606</a><h3>sycl: route BMG D=256 single-query decode to the FA vector kernel</h3><span class="pill ok">merged</span></div></div><div class="pr"><div class="pr-top"><span class="repo">ggml-org/llama.cpp</span><a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30604" rel="noopener">#30604</a><h3>Sycl iq3 crash fix</h3><span class="pill ok">merged</span></div></div>
+<p class="small"><a href="/llm-playbooks/improvements/">All 12 PRs →</a></p>
+
+<p class="small dim">Reading order if you are new: <a href="/llm-playbooks/method/">method</a>, then
+<a href="/llm-playbooks/playbooks/">playbooks</a>, then whichever rig matches your card.</p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

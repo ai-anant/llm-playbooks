@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upstream work · llm-playbooks</title>
+<meta name="description" content="12 pull requests to llama.cpp and llama-swap from these deployments, with the measured impact behind each one.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/improvements/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Upstream work · llm-playbooks">
+<meta property="og:description" content="12 pull requests to llama.cpp and llama-swap from these deployments, with the measured impact behind each one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/improvements/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/" aria-current="page">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">upstream</span>
+<h1>Upstream work</h1>
+<p class="lede">12 pull requests to llama.cpp and llama-swap from running this fleet:
+8 merged, 4 open or closed. The impact line is the measurement from the card
+that motivated it.</p>
+
+<div class="stats">
+  <div class="stat"><b>8</b><span>merged</span></div>
+  <div class="stat"><b>4</b><span>open / closed</span></div>
+  <div class="stat"><b>33,475</b><span>lines added</span></div>
+  <div class="stat"><b>9</b><span>in llama.cpp</span></div>
+</div>
+
+<div class="filters">
+  <div class="filter-row">
+    <input class="search" data-search type="search" placeholder="search a PR…" aria-label="Search PRs">
+    <button class="chip" data-clear>clear</button>
+  </div>
+  <div class="filter-row"><span class="filter-label">Repository / state</span><button class="chip" data-group="repo" data-value="ggml-org/llama.cpp" aria-pressed="false">llama.cpp<span class="n"></span></button><button class="chip" data-group="repo" data-value="mostlygeek/llama-swap" aria-pressed="false">llama-swap<span class="n"></span></button><button class="chip" data-group="state" data-value="merged" aria-pressed="false">merged<span class="n"></span></button><button class="chip" data-group="state" data-value="open" aria-pressed="false">open / unmerged<span class="n"></span></button></div>
+</div>
+<p class="result-line" data-count></p>
+<div data-catalogue><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl : vectorize reordered-layout dequantization stores (q4_0, k-quants, iq3, mxfp4) vectorized reordered-layout dequant stores. primed prefill: q4_k +14.7-18.7%, q6_k +28.7%, iq3_s +21.1%, mxfp4-moe +57-62%; decode &lt;=0.1%; ppl unchanged">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30976" rel="noopener">#30976</a>
+    <h3>sycl : vectorize reordered-layout dequantization stores (Q4_0, K-quants, IQ3, MXFP4)</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">Vectorized reordered-layout dequant stores. Primed prefill: Q4_K +14.7-18.7%, Q6_K +28.7%, IQ3_S +21.1%, MXFP4-MoE +57-62%; decode &lt;=0.1%; PPL unchanged</p>
+  <div class="pr-meta"><span>2026-10-29</span><span>+129 / −88 · 3 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl: route bmg d=256 single-query decode to the fa vector kernel route bmg d=256 single-query decode to the fa vector kernel (spark 4b-class shapes)">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30606" rel="noopener">#30606</a>
+    <h3>sycl: route BMG D=256 single-query decode to the FA vector kernel</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">Route BMG D=256 single-query decode to the FA vector kernel (Spark 4B-class shapes)</p>
+  <div class="pr-meta"><span>2026-11-26</span><span>+41 / −7 · 5 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl iq3 crash fix iq3 crash fix: fused-dequant gemm misread reordered iq3 bytes -&gt; nan/garbage with gsq-rco iq3_s + mtp. 42/42 clean under 5-min concurrent load">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30604" rel="noopener">#30604</a>
+    <h3>Sycl iq3 crash fix</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">IQ3 crash fix: fused-dequant GEMM misread reordered IQ3 bytes -&gt; NaN/garbage with GSQ-RCO IQ3_S + MTP. 42/42 clean under 5-min concurrent load</p>
+  <div class="pr-meta"><span>2026-10-21</span><span>+154 / −25 · 7 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl: accelerate glm mla prefill with mkl flash attention glm-4.7 flash mla prefill via mkl-fa (576/512, gqa-20). pp@8192 3.01x (+201%), pp@64000 5.64x (+464%). decode unchanged">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/29171" rel="noopener">#29171</a>
+    <h3>sycl: accelerate GLM MLA prefill with MKL flash attention</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">GLM-4.7 Flash MLA prefill via MKL-FA (576/512, GQA-20). pp@8192 3.01x (+201%), pp@64000 5.64x (+464%). Decode unchanged</p>
+  <div class="pr-meta"><span>2026-10-07</span><span>+21 / −12 · 2 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl: iq3 code reorder iq3 persistent reorder. iq3 tg256@9k 12.30-&gt;21.59 tok/s, @64k 9.76-&gt;14.92, @126k 7.88-&gt;10.93">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/29107" rel="noopener">#29107</a>
+    <h3>sycl: IQ3 code reorder</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">IQ3 persistent reorder. IQ3 tg256@9k 12.30-&gt;21.59 tok/s, @64k 9.76-&gt;14.92, @126k 7.88-&gt;10.93</p>
+  <div class="pr-meta"><span>2026-10-14</span><span>+566 / −70 · 7 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl: extend mmvq glu fusion to mixed quant types; add rms_norm+scale and ssm_conv+silu fusions mmvq glu fusion for mixed quants + rms_norm+scale + ssm_conv+silu fusions. ~330 fewer kernel launches/token; tg +1.5-1.8%">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/28931" rel="noopener">#28931</a>
+    <h3>sycl: extend MMVQ GLU fusion to mixed quant types; add rms_norm+scale and ssm_conv+silu fusions</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">MMVQ GLU fusion for mixed quants + rms_norm+scale + ssm_conv+silu fusions. ~330 fewer kernel launches/token; tg +1.5-1.8%</p>
+  <div class="pr-meta"><span>2026-09-23</span><span>+375 / −6 · 6 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:merged"
+  data-search="ggml-org/llama.cpp sycl : coalesce mkl-fa softmax loads instead of one work-item per row coalesce mkl-fa softmax loads. softmax kernel 2407-&gt;440 ms (5.5x); pp@64k +33%, pp@126k +49% (qwen3.8-27b ud-q4_k_xl)">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/28918" rel="noopener">#28918</a>
+    <h3>sycl : coalesce MKL-FA softmax loads instead of one work-item per row</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact">Coalesce MKL-FA softmax loads. Softmax kernel 2407-&gt;440 ms (5.5x); pp@64k +33%, pp@126k +49% (Qwen3.8-27B UD-Q4_K_XL)</p>
+  <div class="pr-meta"><span>2026-09-21</span><span>+41 / −36 · 1 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:mostlygeek/llama-swap state:merged"
+  data-search="mostlygeek/llama-swap hardware detection ">
+  <div class="pr-top"><span class="repo">mostlygeek/llama-swap</span>
+    <a class="num" href="https://github.com/mostlygeek/llama-swap/pull/1158" rel="noopener">#1158</a>
+    <h3>Hardware Detection</h3><span class="pill ok">merged</span></div>
+  <p class="pr-impact"></p>
+  <div class="pr-meta"><span>2026-09-27</span><span>+723 / −8 · 10 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:open"
+  data-search="ggml-org/llama.cpp sycl : f16-kv and re-tiled q8_0 decode arms for fattn-dpas on xe2 f16-kv + re-tiled q8_0 decode arms for fattn-dpas. env-gated (ggml_sycl_fa_dpas_f16 / _q80_kg); served mtp tg @~125k +37-39% (measured 2026-11-14)">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/32486" rel="noopener">#32486</a>
+    <h3>sycl : F16-KV and re-tiled Q8_0 decode arms for fattn-dpas on Xe2</h3><span class="pill open">open</span></div>
+  <p class="pr-impact">F16-KV + re-tiled Q8_0 decode arms for fattn-dpas. Env-gated (GGML_SYCL_FA_DPAS_F16 / _Q80_KG); served MTP TG @~125k +37-39% (measured 2026-11-14)</p>
+  <div class="pr-meta"><span>2026-11-17</span><span>+287 / −26 · 4 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:ggml-org/llama.cpp state:open"
+  data-search="ggml-org/llama.cpp metal gqa vec decode metal gqa fa_vec decode (co-authored from this fleet&#x27;s metal a/b work)">
+  <div class="pr-top"><span class="repo">ggml-org/llama.cpp</span>
+    <a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30728" rel="noopener">#30728</a>
+    <h3>Metal gqa vec decode</h3><span class="pill open">open</span></div>
+  <p class="pr-impact">Metal GQA fa_vec decode (co-authored from this fleet&#x27;s Metal A/B work)</p>
+  <div class="pr-meta"><span>2026-10-17</span><span>+94 / −19 · 5 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:mostlygeek/llama-swap state:open"
+  data-search="mostlygeek/llama-swap perf: implement the sysfs gpu stats provider ">
+  <div class="pr-top"><span class="repo">mostlygeek/llama-swap</span>
+    <a class="num" href="https://github.com/mostlygeek/llama-swap/pull/1159" rel="noopener">#1159</a>
+    <h3>perf: implement the sysfs GPU stats provider</h3><span class="pill open">open</span></div>
+  <p class="pr-impact"></p>
+  <div class="pr-meta"><span>2026-09-22</span><span>+1316 / −3 · 3 files</span></div>
+</div><div class="pr" data-entry data-tags="repo:mostlygeek/llama-swap state:open"
+  data-search="mostlygeek/llama-swap hwdetect fix ">
+  <div class="pr-top"><span class="repo">mostlygeek/llama-swap</span>
+    <a class="num" href="https://github.com/mostlygeek/llama-swap/pull/1082" rel="noopener">#1082</a>
+    <h3>Hwdetect fix</h3><span class="pill open">closed</span></div>
+  <p class="pr-impact"></p>
+  <div class="pr-meta"><span>2026-09-02</span><span>+29728 / −26698 · 544 files</span></div>
+</div><p class="empty" data-empty hidden>Nothing matches.</p></div>
+
+<h2>How these get found</h2>
+<p>None of it starts in the kernel. A model misses its number at some context, the profile points at a
+kernel that was never tuned for that shape, and the fix is whatever makes the card true. That is why
+each entry carries both config and measurement: the config is the reproducer.</p>
+<p>State and diff sizes come from the GitHub API, so a PR that merged after its card was written shows
+as merged. Refresh with <code>python3 tools/refresh_prs.py</code>.</p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

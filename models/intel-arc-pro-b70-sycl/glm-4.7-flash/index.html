@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k) · llm-playbooks</title>
+<meta name="description" content="GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k) on Arc B70: UD-Q4_K_XL (15.9 GiB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/glm-4.7-flash/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k) · llm-playbooks">
+<meta property="og:description" content="GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k) on Arc B70: UD-Q4_K_XL (15.9 GiB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/glm-4.7-flash/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/intel-arc-pro-b70-sycl/">Arc B70</a><span>/</span>glm-4.7-flash</nav>
+
+<header class="detail-head">
+  <h1>GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k)</h1>
+  <div class="sub">Intel Arc Pro B70 (Battlemage / Xe2, 32 GB) · llama.cpp · entry <code>glm-4.7-flash</code></div>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill spec-decode">Spec decode</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>GGUF size label 64x2.6B, 4 experts active per token</dd></div><div class="spec"><dt>Type</dt><dd>MoE with MLA attention (deepseek2 arch, 64 experts / 4 active, 47 blocks)</dd></div><div class="spec"><dt>Quant</dt><dd>UD-Q4_K_XL (15.9 GiB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 131072 (6.6 GiB)</dd></div><div class="spec"><dt>Context</dt><dd>131072 (native 202752)</dd></div><div class="spec"><dt>Runtime</dt><dd>SYCL (Level Zero)</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>GLM (--jinja; reasoning parsed)</dd></div><div class="spec"><dt>Gateway pricing /1M</dt><dd>in $0.0605 · out $0.4</dd></div></div>
+
+<h2>Measured</h2><div class="bench"><div class="b"><div class="k">pp @9k</div><div class="n">383<u>tok/s</u></div><div class="t">prompt processing, shallow</div></div><div class="b"><div class="k">pp @max</div><div class="n">32.3<u>tok/s</u></div><div class="t">prompt processing, 126k ctx</div></div><div class="b"><div class="k">tg @9k</div><div class="n">28.8<u>tok/s</u></div><div class="t">decode, shallow</div></div><div class="b"><div class="k">tg @max</div><div class="n">6.6<u>tok/s</u></div><div class="t">decode, deep context</div></div></div><p class="small dim">llama-bench rows from the card.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/GLM-4.7-Flash/GLM-4.7-Flash-UD-Q4_K_XL.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">131072</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">-b</td><td class="mono">4096</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">1024</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">f16</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">f16</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--spec-type</td><td class="mono">ngram-mod</td><td>Speculative decoding mode: draft (separate drafter), mtp (in-pack MTP heads), ngram-mod (n-gram drafting for verbatim-repetitive output).</td></tr><tr><td class="mono">--reasoning-format</td><td class="mono">deepseek</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.01</td><td>Default min-p sampling.</td></tr></tbody></table>
+</div>
+
+<h2>Notes</h2><ul><li><p>Long-context prefill historically collapsed on this card (pp@max 32 tok/s, measured 2026-08-27/28). Root cause: MLA shape (576/512, GQA-20) fell back to the TILE kernel - fixed by ggml-org/llama.cpp#29171 (merged 2026-10-07: pp@8192 3.01x, pp@64000 5.64x on this card). The fleet branch carried the fix from 2026-09-20 (pp8192 +270% / pp64k +809% vs the prior build). Re-measure on your build before trusting either number.</p></li><li><p>Related merged PRs: #28918 (MKL-FA softmax coalesce, pp@126k +49%), #28931 (MMVQ GLU fusions).</p></li><li><p><code>ggml-org/llama.cpp#29171</code> (merged 2026-10-07) - This entry's MLA shape (576/512, GQA-20) had no SYCL flash-attention path and fell back to a slow TILE kernel for prefill. This PR routes the shape through MKL-FA: pp@8192 3.01x, pp@64000 5.64x on this card; decode unchanged.</p></li></ul>
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>glm-4.7-flash:
+  name: GLM-4.7 Flash (UD-Q4_K_XL, SYCL, F16 KV, 131k)
+  description: &#x27;Type: MoE with MLA attention (deepseek2 arch, 64 experts / 4 active, 47 blocks)
+
+    Parameter: GGUF size label 64x2.6B, 4 experts active per token
+
+    Source: https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF
+
+    Engine: SYCL (Level Zero)
+
+    Inference: anantshri/llama.cpp (fleet-opt-20261110 @ 1438246ad + 0001-li-tile + 0001-dpas-f16 (incl.
+    Q80_KG retile; binary = lc-q80-tune)
+
+    Quant: UD-Q4_K_XL (15.9 GiB)
+
+    KV Cache: F16 @ 131072 (6.6 GiB)
+
+    Context window: 131072 (native 202752)
+
+    Chat template: GLM (--jinja; reasoning parsed)
+
+    &#x27;
+  cmd: &#x27;${llama-server-sycl-bin}
+
+    -m ${gguf-models}/GLM-4.7-Flash/GLM-4.7-Flash-UD-Q4_K_XL.gguf
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 131072
+
+    -b 4096 -ub 1024
+
+    --cache-type-k f16 --cache-type-v f16
+
+    --flash-attn on
+
+    --jinja
+
+    --spec-type ngram-mod
+
+    --reasoning-format deepseek
+
+    --min-p 0.01
+
+    &#x27;
+  ttl: 600
+  pricing:
+    input: 0.0605
+    output: 0.4</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/intel-arc-pro-b70-sycl/models/glm-4.7-flash.md" rel="noopener">cards/intel-arc-pro-b70-sycl/models/glm-4.7-flash.md</a>
+ · weights: <a href='https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF' rel='noopener'>https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

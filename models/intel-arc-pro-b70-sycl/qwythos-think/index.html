@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k) · llm-playbooks</title>
+<meta name="description" content="Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k) on Arc B70: self-converted Q8_0 (9.1 GB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/qwythos-think/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k) · llm-playbooks">
+<meta property="og:description" content="Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k) on Arc B70: self-converted Q8_0 (9.1 GB), 131072 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/qwythos-think/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/intel-arc-pro-b70-sycl/">Arc B70</a><span>/</span>qwythos-think</nav>
+
+<header class="detail-head">
+  <h1>Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k)</h1>
+  <div class="sub">Intel Arc Pro B70 (Battlemage / Xe2, 32 GB) · llama.cpp · entry <code>qwythos-think</code></div>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span><span class="pill uncensored">Uncensored</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>9B total / 9B active (dense)</dd></div><div class="spec"><dt>Type</dt><dd>Dense hybrid (qwen3_5) | abliterated (Claude-Mythos) | thinking — no tools</dd></div><div class="spec"><dt>Quant</dt><dd>self-converted Q8_0 (9.1 GB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 131072 (~2.6 GiB)</dd></div><div class="spec"><dt>Context</dt><dd>131072 (1M-capable via YaRN)</dd></div><div class="spec"><dt>Runtime</dt><dd>SYCL (Level Zero)</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>Qwen (--jinja; thinking on, reasoning parsed)</dd></div><div class="spec"><dt>Gateway pricing /1M</dt><dd>in $0.1 · out $0.15</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/Qwythos-9B-Q8/current.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">131072</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">-b</td><td class="mono">4096</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">2048</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">q8_0</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">q8_0</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--reasoning</td><td class="mono">on</td><td>Server-side thinking on/off switch.</td></tr><tr><td class="mono">--reasoning-format</td><td class="mono">deepseek</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--chat-template-kwargs</td><td class="mono">&#x27;{&quot;preserve_thinking&quot;:true}&#x27;</td><td>JSON kwargs passed to the chat template (deprecated flag form). Used here to force thinking off server-side.</td></tr><tr><td class="mono">--temp</td><td class="mono">0.6</td><td>Default sampling temperature (client per-request values override).</td></tr><tr><td class="mono">--top-p</td><td class="mono">0.95</td><td>Default top-p sampling.</td></tr><tr><td class="mono">--top-k</td><td class="mono">20</td><td>Default top-k sampling.</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.0</td><td>Default min-p sampling.</td></tr><tr><td class="mono">--repeat-penalty</td><td class="mono">1.05</td><td>Default repetition penalty. Abliterated entries loop without 1.1+ (model-card requirement).</td></tr></tbody></table>
+</div>
+
+
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>qwythos-think:
+  name: Qwythos-9B (Q8_0, SYCL, F16 KV, thinking — reasoning, no tools, 131k)
+  description: &#x27;Type: Dense hybrid (qwen3_5) | abliterated (Claude-Mythos) | thinking — no tools
+
+    Parameter: 9B total / 9B active (dense)
+
+    Source: https://huggingface.co/Securelayer7/Qwythos-9B-Claude-Mythos-Uncensored-Abliterated-1M
+
+    Engine: SYCL (Level Zero)
+
+    Inference: anantshri/llama.cpp (fleet-opt-20261110 @ 1438246ad + 0001-li-tile + 0001-dpas-f16 (incl.
+    Q80_KG retile; binary = lc-q80-tune)
+
+    Quant: self-converted Q8_0 (9.1 GB)
+
+    KV Cache: F16 @ 131072 (~2.6 GiB)
+
+    Context window: 131072 (1M-capable via YaRN)
+
+    Chat template: Qwen (--jinja; thinking on, reasoning parsed)
+
+    Sampling: card (temp 0.6, top_p 0.95, top_k 20, min_p 0, rep-penalty 1.05)
+
+    &#x27;
+  cmd: &#x27;${llama-server-sycl-bin}
+
+    -m ${gguf-models}/Qwythos-9B-Q8/current.gguf
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 131072
+
+    -b 4096 -ub 2048
+
+    # 2026-11-14: KV F16 -&gt; q8_0, same intelligence gate as qwen3.8 above
+
+    # (byte-identical battery outputs; ppl within noise). Frees ~4 GiB.
+
+    --cache-type-k q8_0 --cache-type-v q8_0
+
+    --flash-attn on
+
+    --jinja
+
+    --reasoning on
+
+    --reasoning-format deepseek
+
+    --chat-template-kwargs &#x27;&#x27;{&quot;preserve_thinking&quot;:true}&#x27;&#x27;
+
+    --temp 0.6
+
+    --top-p 0.95
+
+    --top-k 20
+
+    --min-p 0.0
+
+    --repeat-penalty 1.05
+
+    &#x27;
+  ttl: 600
+  pricing:
+    input: 0.1
+    output: 0.15</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/intel-arc-pro-b70-sycl/models/qwythos-think.md" rel="noopener">cards/intel-arc-pro-b70-sycl/models/qwythos-think.md</a>
+ · weights: <a href='https://huggingface.co/Securelayer7/Qwythos-9B-Claude-Mythos-Uncensored-Abliterated-1M' rel='noopener'>https://huggingface.co/Securelayer7/Qwythos-9B-Claude-Mythos-Uncensored-Abliterated-1M</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

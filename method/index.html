@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method · llm-playbooks</title>
+<meta name="description" content="Where the numbers come from, and what they do not say.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/method/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Method · llm-playbooks">
+<meta property="og:description" content="Where the numbers come from, and what they do not say.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/method/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/" aria-current="page">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">method</span>
+<h1>Method</h1>
+<p class="lede">Where the numbers come from, and what they do not say.</p>
+<div class="prose"><p>A card is only useful if the number on it can be reproduced. That rules out vendor slides, single
+laptop runs and "feels fast" notes.</p>
+<h2 id="provenance">Provenance</h2>
+<ul>
+<li>Configs are the deployed files, checked against the running servers. Hostnames and local usernames
+  are the only edits: <code>the Arc B70 box</code>, <code>the RTX PRO 5000 box</code>, <code>~/</code>.</li>
+<li>Weights and engines are pinned. An entry records the GGUF path and, where it matters, the build and
+  commit (<code>fleet-stable-20261021 @ 458f4d672</code>). A number without a build is a number about something
+  else next month.</li>
+<li>Dates travel with rows. Rows were taken 2026-08-27/28, re-run 08-30; the 09-02 rows are build
+  <code>b81c99b47</code>.</li>
+<li>Unmeasured entries show a dash. I would rather have a hole than a guess.</li>
+</ul>
+<h2 id="pp-and-tg">pp and tg</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What is measured</th>
+<th>What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pp</code></td>
+<td>Prompt tokens consumed per second while the cache is built</td>
+<td>Time to first token on a long prompt</td>
+</tr>
+<tr>
+<td><code>tg</code></td>
+<td>Decoded tokens per second, one sequence</td>
+<td>Streaming speed once the answer starts</td>
+</tr>
+</tbody>
+</table>
+<p>Both depend on how full the cache is, so every row states a depth. <code>@9k</code> is shallow and is the chat
+turn number. <code>@max</code> walks to roughly 98% of <code>-c</code> and is the number for a long agent transcript. On a
+static-KV backend they differ by a factor, and quoting the shallow one for a 250k-token job is the
+usual way a local benchmark misleads.</p>
+<p><code>llama-bench</code> measures the engine, not the serving path. The gateway adds tokenisation, queueing and
+a possible cold start, so HTTP throughput is lower and not comparable to a bench row. The cards keep
+them apart.</p>
+<h2 id="what-this-does-not-claim">What this does not claim</h2>
+<ul>
+<li>Not portable. One model, one quant, one build, one card.</li>
+<li>Not a leaderboard. Entries differ in quant, context and KV dtype on purpose, and every difference
+  is stated so you can match your own constraint.</li>
+<li>Not live. These are snapshots; the engine moves faster than the table.</li>
+</ul>
+<h2 id="reproducing-a-row">Reproducing a row</h2>
+<ol>
+<li>Take the GGUF path and quant from the model page.</li>
+<li>Take the engine build from the card's <code>Inference:</code> line. A different build is a different kernel
+   set.</li>
+<li>Run the same prompt and generation lengths at the same cache depth. <code>@max</code> rows need the cache
+   filled to the same depth, not merely a long prompt.</li>
+<li>Compare on <a href="/llm-playbooks/benchmarks/">benchmarks</a> and treat anything inside the run-to-run spread as equal.</li>
+</ol></div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

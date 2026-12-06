@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple M4 Max (128 GB unified memory) · llm-playbooks</title>
+<meta name="description" content="Apple M4 Max (128 GB unified memory): llama.cpp Metal + MLX (mlx-lm); gateway llama-swap fork on :9567, 9 deployed entries and the upstream fixes the rig produced.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/rigs/apple-m4-max-128gb-unified/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Apple M4 Max (128 GB unified memory) · llm-playbooks">
+<meta property="og:description" content="Apple M4 Max (128 GB unified memory): llama.cpp Metal + MLX (mlx-lm); gateway llama-swap fork on :9567, 9 deployed entries and the upstream fixes the rig produced.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/rigs/apple-m4-max-128gb-unified/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/" aria-current="page">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/rigs/">rigs</a><span>/</span>Apple M4 Max (128 GB unified memory)</nav>
+<header class="detail-head">
+  <h1>Apple M4 Max (128 GB unified memory)</h1>
+  <div class="sub">llama.cpp Metal + MLX (mlx-lm); gateway llama-swap fork on :9567</div>
+</header>
+
+<div class="specs">
+  <div class="spec"><dt>VRAM</dt><dd>128 GB unified (shared with OS; swap risk under memory churn)</dd></div>
+  <div class="spec"><dt>Entries</dt><dd>9</dd></div>
+  <div class="spec"><dt>Measured</dt><dd>1</dd></div>
+  <div class="spec"><dt>Upstream PRs</dt><dd>1</dd></div>
+</div>
+
+<h2>Gateway settings</h2><div class="table-wrap"><table><thead><tr><th>Key</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td class="mono">healthCheckTimeout</td><td class="mono">`120`</td><td>Max seconds to wait for a cold backend to become healthy before failing the request.</td></tr><tr><td class="mono">startPort</td><td class="mono">`5800`</td><td>First internal proxy port; each loaded backend gets the next port.</td></tr><tr><td class="mono">captureBuffer</td><td class="mono">`100`</td><td>Bytes of request/response captured per call for the stats UI.</td></tr><tr><td class="mono">logLevel</td><td class="mono">`info`</td><td>Gateway log verbosity.</td></tr><tr><td class="mono">store</td><td class="mono">`{&#x27;path&#x27;: &#x27;~/inference/llama-swap.sqlite&#x27;}`</td><td>Path to the gateway&#x27;s sqlite persistence DB.</td></tr></tbody></table></div>
+<details><summary>Path macros (5)</summary><div class="table-wrap"><table><thead><tr><th>Macro</th><th>Resolves to</th></tr></thead><tbody><tr><td class="mono">${bailing-server-bin}</td><td class="mono">`~/inference/llama.cpp-bailing/build/bin/llama-server`</td></tr><tr><td class="mono">${gguf-models}</td><td class="mono">`~/inference/models/gguf`</td></tr><tr><td class="mono">${llama-server-bin}</td><td class="mono">`~/inference/bin/llama-server`</td></tr><tr><td class="mono">${mlx-serve}</td><td class="mono">`~/inference/bin/mlx-serve.sh`</td></tr><tr><td class="mono">${tensorfold-bin}</td><td class="mono">`~/inference/venv-tensorfold/bin/tensorfold`</td></tr></tbody></table></div></details>
+
+<h2>Roster</h2>
+<p class="small dim">Sorted by shallow decode speed. Dashes are entries with no bench row.</p>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Entry</th><th>Engine</th><th>Quant</th>
+<th class="num">Ctx</th><th class="num" data-sortby data-type="number">pp @9k</th>
+<th class="num" data-sortby data-type="number">tg @9k</th></tr></thead>
+<tbody><tr><td class="name" data-val="Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.5-4b/">Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)</a></td><td class="mono">llama.cpp</td><td class="mono">Q8_0</td><td class="num">102,400</td><td class="num" data-val="1030.5">1,030</td><td class="num" data-val="31.3">31</td></tr><tr><td class="name" data-val="MiniCPM5-2B (MLX 8-bit, llama arch)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/MiniCPM5-2B-MLX-8bit/">MiniCPM5-2B (MLX 8-bit, llama arch)</a></td><td class="mono">MLX</td><td class="mono">MLX 8-bit group 64 (8.501 bpw</td><td class="num">131,072</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="Spark X2.5 4B (MLX 8-bit, native spark2_5)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/Spark-X2.5-4B-MLX-8bit/">Spark X2.5 4B (MLX 8-bit, native spark2_5)</a></td><td class="mono">MLX</td><td class="mono">MLX 8-bit group 64 (g_proj kept high-precision by quant predicate)</td><td class="num">1,048,576</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="Spark X2.6 4B (MLX 8-bit, native spark2_5)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/Spark-X2.6-4B-MLX-8bit/">Spark X2.6 4B (MLX 8-bit, native spark2_5)</a></td><td class="mono">MLX</td><td class="mono">MLX 8-bit group 64 (g_proj kept high-precision by quant predicate)</td><td class="num">1,048,576</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="Apple Foundation Model (on-device, macOS 27 `fm serve`)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/fm-system/">Apple Foundation Model (on-device, macOS 27 `fm serve`)</a></td><td class="mono">Apple FM</td><td class="mono">Apple on-device (not user-selectable)</td><td class="num">8,192</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="MiniCPM5-2B (Q8_0 GGUF, thinking + tools)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/minicpm5-2b/">MiniCPM5-2B (Q8_0 GGUF, thinking + tools)</a></td><td class="mono">llama.cpp</td><td class="mono">Q8_0</td><td class="num">131,072</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="UNCENSORED Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.5-4b-uncensored/">UNCENSORED Spark X2.5 4B (Q8_0, Metal, F16 KV, 262k)</a></td><td class="mono">llama.cpp</td><td class="mono">Q8_0</td><td class="num">102,400</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.6-4b/">Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)</a></td><td class="mono">llama.cpp</td><td class="mono">Q8_0</td><td class="num">102,400</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr><tr><td class="name" data-val="Spark X2.6 4B Pentester (Q8_0, Metal, F16 KV, 100k)"><a href="/llm-playbooks/models/apple-m4-max-128gb-unified/spark-x-pentester-2.6-4b/">Spark X2.6 4B Pentester (Q8_0, Metal, F16 KV, 100k)</a></td><td class="mono">llama.cpp</td><td class="mono">Q8_0</td><td class="num">102,400</td><td class="num" data-val="">–</td><td class="num" data-val="">–</td></tr></tbody></table></div>
+
+<h2>Upstream work from this rig</h2><div class="pr"><div class="pr-top"><span class="repo">ggml-org/llama.cpp</span><a class="num" href="https://github.com/ggml-org/llama.cpp/pull/30728" rel="noopener">#30728</a><h3>Metal gqa vec decode</h3><span class="pill open">open</span></div><p class="pr-impact">Metal GQA fa_vec decode (co-authored from this fleet&#x27;s Metal A/B work)</p></div>
+
+<p class="small dim">Card source: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/apple-m4-max-128gb-unified/README.md" rel="noopener">
+cards/apple-m4-max-128gb-unified/README.md</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

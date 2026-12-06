@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llama-swap · llm-playbooks</title>
+<meta name="description" content="One port in front of many engines, starting and stopping them on demand.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/tools/llama-swap/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="llama-swap · llm-playbooks">
+<meta property="og:description" content="One port in front of many engines, starting and stopping them on demand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/tools/llama-swap/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/" aria-current="page">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/tools/">stack</a><span>/</span>llama-swap</nav>
+<header class="detail-head">
+  <h1>llama-swap</h1>
+  <div class="sub">Gateway · <a href="https://github.com/mostlygeek/llama-swap" rel="noopener">source ↗</a></div>
+</header>
+
+<div class="doc">
+  <div class="prose"><h2 id="what-it-is">What it is</h2>
+<p>A Go proxy that owns a port and a YAML file. Each entry names the command that starts one model, a
+TTL and a health check. First request starts the backend and waits for health. After <code>ttl</code> idle
+seconds the process is stopped and the VRAM comes back.</p>
+<h2 id="why-i-run-it">Why I run it</h2>
+<p>A 32 GB card can serve twenty models that each want 20 GB, one at a time, behind one endpoint. Every
+entry in <a href="/llm-playbooks/models/">the catalogue</a> is a llama-swap stanza.</p>
+<h2 id="traps">Traps</h2>
+<ul>
+<li>TTL is a latency decision. Too short and every request pays a cold start; too long and a model you
+  are not using holds VRAM.</li>
+<li>Macros (<code>${gguf-models}</code>, <code>${PORT}</code>) keep stanzas portable between machines with different paths.</li>
+<li>Models that cannot coexist belong in the same group; the gateway serialises them instead of failing
+  on memory.</li>
+<li>It is not a scheduler. One model at high concurrency belongs in vLLM, not here.</li>
+</ul></div>
+  <aside class="doc-aside">
+    
+<div class="aside-block">
+  <div class="k">In this fleet</div>
+  <p class="small dim">all 81
+  entries, 3 rigs.</p>
+  <ul class="aside-list"><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/btl4-compact/">BTL-4 Compact 35B-A3B</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/gemma4-26b/">Gemma 4 26B-A4B</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/glm-4.7-flash/">GLM-4.7 Flash</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/laguna-s-2.1/">Laguna S 2.1</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/orcacyber-nano-1.0/">OrcaCyber Nano 1.0</a><br><span class="dim">Arc B70</span></li><li class="dim">+76 more</li></ul>
+</div>
+    <div class="aside-block">
+      <div class="k">Elsewhere</div>
+      <ul class="aside-list"><li><a href="https://github.com/mostlygeek/llama-swap" rel="noopener">source ↗</a></li></ul>
+    </div>
+  </aside>
+</div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k) · llm-playbooks</title>
+<meta name="description" content="Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k) on M4 Max: Q8_0, author quant (4.38 GB), 102400 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.6-4b/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k) · llm-playbooks">
+<meta property="og:description" content="Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k) on M4 Max: Q8_0, author quant (4.38 GB), 102400 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/apple-m4-max-128gb-unified/spark-2.6-4b/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/apple-m4-max-128gb-unified/">M4 Max</a><span>/</span>spark-2.6-4b</nav>
+
+<header class="detail-head">
+  <h1>Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)</h1>
+  <div class="sub">Apple M4 Max (128 GB unified memory) · llama.cpp · entry <code>spark-2.6-4b</code></div>
+  <div class="tag-row"><span class="pill thinking">Reasoning</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>4B</dd></div><div class="spec"><dt>Type</dt><dd>Dense hybrid attention (1 full + 3 SWA per group) | thinking default-on</dd></div><div class="spec"><dt>Quant</dt><dd>Q8_0, author quant (4.38 GB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 102400</dd></div><div class="spec"><dt>Context</dt><dd>102400 (native 1048576)</dd></div><div class="spec"><dt>Runtime</dt><dd>Metal</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>embedded (--jinja)</dd></div><div class="spec"><dt>Batch</dt><dd>-b 512 -ub 128 (cloned from spark-2.5-4b)</dd></div><div class="spec"><dt>Reasoning</dt><dd>ON by default at high (template thinking_effort=high, budget 8192); reasoning_effort none/low override (budget 0/512)</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/Spark-X2.6-4B/Spark-X2.6-4B-Q8_0.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">102400</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">f16</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">f16</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">-b</td><td class="mono">512</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">128</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--reasoning</td><td class="mono">on</td><td>Server-side thinking on/off switch.</td></tr><tr><td class="mono">--reasoning-effort</td><td class="mono">high</td><td>Server-side default thinking effort (clients can override per request).</td></tr><tr><td class="mono">--reasoning-budget</td><td class="mono">8192</td><td>Max tokens the model may spend thinking before answering.</td></tr></tbody></table>
+</div>
+
+<h2>Notes</h2><ul><li><p>Thinks at HIGH by default (--reasoning on, effort high, budget 8192) unlike the 2.5 sibling. Give max_tokens headroom or send reasoning_effort none/low. Staged 2026-10-21; loads at next gateway restart; smoke owed. No 2.6 uncensored exists.</p></li></ul>
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>spark-2.6-4b:
+  name: Spark X2.6 4B (Q8_0, Metal, F16 KV, 100k)
+  description: &#x27;Type: Dense hybrid attention (1 full + 3 SWA per group) | thinking default-on
+
+    Parameter: 4B
+
+    Source: https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF (revision 16c77db5a782d75d6953770339f7ae06be7dd3f7)
+
+    Engine: Metal
+
+    Inference: anantshri/llama.cpp (fleet-stable-20261021 @ 458f4d672)
+
+    Quant: Q8_0, author quant (4.38 GB)
+
+    KV Cache: F16 @ 102400
+
+    Batch: -b 512 -ub 128 (cloned from spark-2.5-4b)
+
+    Context window: 102400 (native 1048576)
+
+    Chat template: embedded (--jinja)
+
+    Reasoning: ON by default at high (template thinking_effort=high, budget 8192); reasoning_effort none/low
+    override (budget 0/512)
+
+    &#x27;
+  cmd: &#x27;${llama-server-bin}
+
+    -m ${gguf-models}/Spark-X2.6-4B/Spark-X2.6-4B-Q8_0.gguf
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 102400
+
+    --cache-type-k f16 --cache-type-v f16
+
+    -b 512 -ub 128
+
+    --flash-attn on
+
+    --jinja
+
+    --reasoning on
+
+    --reasoning-effort high
+
+    --reasoning-budget 8192
+
+    &#x27;
+  capabilities:
+    max_output_tokens: 32768
+    reasoning:
+      default: high
+      efforts:
+        none: 0
+        low: 512
+        high: 8192
+  ttl: 600</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/apple-m4-max-128gb-unified/models/spark-2.6-4b.md" rel="noopener">cards/apple-m4-max-128gb-unified/models/spark-2.6-4b.md</a>
+ · weights: <a href='https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF' rel='noopener'>https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k) · llm-playbooks</title>
+<meta name="description" content="Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k) on Arc B70: self-quant Q8_0 (17.0 GiB), 32768 context, llama.cpp flags and llama-bench numbers.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/param2-17b-q8/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k) · llm-playbooks">
+<meta property="og:description" content="Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k) on Arc B70: self-quant Q8_0 (17.0 GiB), 32768 context, llama.cpp flags and llama-bench numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/models/intel-arc-pro-b70-sycl/param2-17b-q8/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/" aria-current="page">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/models/">catalogue</a><span>/</span>
+<a href="/llm-playbooks/rigs/intel-arc-pro-b70-sycl/">Arc B70</a><span>/</span>param2-17b-q8</nav>
+
+<header class="detail-head">
+  <h1>Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k)</h1>
+  <div class="sub">Intel Arc Pro B70 (Battlemage / Xe2, 32 GB) · llama.cpp · entry <code>param2-17b-q8</code></div>
+  <div class="tag-row"><span class="pill moe">MoE</span><span class="pill thinking">Reasoning</span></div>
+</header>
+
+<div class="specs"><div class="spec"><dt>Parameters</dt><dd>17B total / 2.4B active</dd></div><div class="spec"><dt>Type</dt><dd>MoE (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) | thinking always-on | text-only</dd></div><div class="spec"><dt>Quant</dt><dd>self-quant Q8_0 (17.0 GiB)</dd></div><div class="spec"><dt>KV cache</dt><dd>F16 @ 32768 (native; ~1.4 GiB)</dd></div><div class="spec"><dt>Context</dt><dd>32768 (native)</dd></div><div class="spec"><dt>Runtime</dt><dd>SYCL (Level Zero) — side-build llama.cpp-param2</dd></div><div class="spec"><dt>Gateway ttl</dt><dd>600s</dd></div><div class="spec"><dt>Chat template</dt><dd>embedded (--jinja; reasoning parsed, deepseek format)</dd></div></div>
+
+<h2>Measured</h2><p class="small dim">No llama-bench row for this entry. It is deployed, not benched.</p>
+
+<h2>Flags in this entry</h2>
+<p>The invocation as deployed. <code>${PORT}</code> and path macros resolve at start.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Flag</th><th>Value</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="mono">${gguf-models}/Param2-17B-A2.4B-Thinking/Param2-17B-A2.4B-Thinking-Q8_0.gguf</td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--host</td><td class="mono">127.0.0.1</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="mono">${PORT}</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">-ngl</td><td class="mono">999</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">-c</td><td class="mono">32768</td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">-b</td><td class="mono">4096</td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-ub</td><td class="mono">4096</td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">--cache-type-k</td><td class="mono">f16</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="mono">f16</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">--flash-attn</td><td class="mono">on</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">--jinja</td><td class="mono">_(flag)_</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--reasoning-format</td><td class="mono">deepseek</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--temp</td><td class="mono">0.7</td><td>Default sampling temperature (client per-request values override).</td></tr><tr><td class="mono">--top-p</td><td class="mono">0.9</td><td>Default top-p sampling.</td></tr><tr><td class="mono">--top-k</td><td class="mono">50</td><td>Default top-k sampling.</td></tr><tr><td class="mono">--min-p</td><td class="mono">0.0</td><td>Default min-p sampling.</td></tr></tbody></table>
+</div>
+
+
+
+<h2>Config</h2>
+<details>
+  <summary>llama-swap stanza as deployed (paths redacted)</summary>
+  <pre><code>param2-17b-q8:
+  name: Param-2 17B-A2.4B Thinking (Q8_0 self-quant, SYCL, F16 KV, 32k)
+  description: &#x27;Type: MoE (param2moe via glm4_moe graph, 64 experts / 6 active + 2 shared, sigmoid) |
+    thinking always-on | text-only
+
+    Parameter: 17B total / 2.4B active
+
+    Source: https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking (self-quant, built on the Arc
+    B70 box)
+
+    Engine: SYCL (Level Zero) — side-build llama.cpp-param2
+
+    Inference: anantshri/llama.cpp fleet-stable-20261021 @ 458f4d672 + 0001-param2moe-20261103.patch
+
+    Quant: self-quant Q8_0 (17.0 GiB)
+
+    KV Cache: F16 @ 32768 (native; ~1.4 GiB)
+
+    Context window: 32768 (native)
+
+    Chat template: embedded (--jinja; reasoning parsed, deepseek format)
+
+    Sampling: temp 0.7 / top_p 0.9 / top_k 50 (card) — min_p pinned 0.0
+
+    Notes: fidelity tier of param2-17b; NOT co-resident with it (~26.7 GiB combined weights).
+
+    &#x27;
+  cmd: &#x27;${param2-llama-server-bin}
+
+    -m ${gguf-models}/Param2-17B-A2.4B-Thinking/Param2-17B-A2.4B-Thinking-Q8_0.gguf
+
+    --host 127.0.0.1 --port ${PORT}
+
+    -ngl 999
+
+    -c 32768
+
+    -b 4096 -ub 4096
+
+    --cache-type-k f16 --cache-type-v f16
+
+    --flash-attn on
+
+    --jinja
+
+    --reasoning-format deepseek
+
+    --temp 0.7 --top-p 0.9 --top-k 50 --min-p 0.0
+
+    &#x27;
+  ttl: 600</code></pre>
+</details>
+
+<p class="small dim">Source file: <a href="https://github.com/ai-anant/llm-playbooks/blob/main/cards/intel-arc-pro-b70-sycl/models/param2-17b-q8.md" rel="noopener">cards/intel-arc-pro-b70-sycl/models/param2-17b-q8.md</a>
+ · weights: <a href='https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking' rel='noopener'>https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking</a></p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

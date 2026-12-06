@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llama.cpp flag reference · llm-playbooks</title>
+<meta name="description" content="All 68 engine flags used across the deployed entries, with the values each entry passed, how often they appear, and what they buy.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/flags/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="llama.cpp flag reference · llm-playbooks">
+<meta property="og:description" content="All 68 engine flags used across the deployed entries, with the values each entry passed, how often they appear, and what they buy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/flags/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/" aria-current="page">Flags</a><a href="/llm-playbooks/tools/">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<span class="eyebrow">reference</span>
+<h1>Flags I pass</h1>
+<p class="lede">68 distinct flags across 81 engine invocations. Each row
+is a flag from a deployed stanza, with the values it got and the note I recorded beside it.</p>
+
+<div class="stats">
+  <div class="stat"><b>68</b><span>flags in use</span></div>
+  <div class="stat"><b>1106</b><span>flag instances</span></div>
+  <div class="stat"><b>81</b><span>engine invocations</span></div>
+  <div class="stat"><b>10</b><span>groups</span></div>
+</div>
+
+<div class="note">
+  <p><code>--host 127.0.0.1</code> and <code>--port ${PORT}</code> appear on
+  76 entries: the backend sits on loopback and the gateway owns the port.
+  <code>-ngl 999</code> is on all 66 llama.cpp invocations.</p>
+</div>
+
+
+<h2 id="request-and-bind">Request &amp; bind</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--host</td><td class="num" data-val="76">76</td><td class="num dim">94%</td><td class="mono small"><code>127.0.0.1</code> ×76</td><td>Bind address. 127.0.0.1 - only the gateway reaches the backend.</td></tr><tr><td class="mono">--port</td><td class="num" data-val="76">76</td><td class="num dim">94%</td><td class="mono small"><code>${PORT}</code> ×76</td><td>Bind port. ${PORT} is assigned by the gateway from its startPort block.</td></tr><tr><td class="mono">--alias</td><td class="num" data-val="10">10</td><td class="num dim">12%</td><td class="mono small"><code>qwen3.8-flash-next-gsq-rco</code> ×2 · <code>cyber-frost-3.8</code> · <code>edge0-145b</code> · <code>qwen3.8-flash-next</code> <span class="dim">+5</span></td><td>Model name the backend reports - kept identical to the entry id clients request.</td></tr><tr><td class="mono">-np</td><td class="num" data-val="7">7</td><td class="num dim">9%</td><td class="mono small"><code>1</code> ×7</td><td>Concurrent sequence slots served by this backend.</td></tr><tr><td class="mono">--listen-ip</td><td class="num" data-val="5">5</td><td class="num dim">6%</td><td class="mono small"><code>127.0.0.1</code> ×5</td><td>Bind address (image server).</td></tr><tr><td class="mono">--listen-port</td><td class="num" data-val="5">5</td><td class="num dim">6%</td><td class="mono small"><code>${PORT}</code> ×5</td><td>Bind port (image server).</td></tr><tr><td class="mono">--served-model-name</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>qwen3.8-27b-vllm</code> · <code>qwen3.8-27b-nvfp4</code></td><td>vLLM: model name exposed on the API - matches the entry id.</td></tr><tr><td class="mono">--served-name</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>minimax-h3</code> · <code>minimax-h3-ref</code></td><td>Model name the backend reports - kept identical to the entry id.</td></tr><tr><td class="mono">--name</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>tf-qwen3.8-27b-nvfp4</code></td><td>Model name the image server reports.</td></tr></tbody></table></div>
+
+<h2 id="weights-and-loading">Weights &amp; loading</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-m</td><td class="num" data-val="66">66</td><td class="num dim">81%</td><td class="mono small"><code>${gguf-models}/Spark-X2.5-4B-Uncensored/Spark-X2.5-4B-Uncensored-Q8_0.gguf</code> ×4 · <code>${gguf-models}/Spark-X2.6-4B-Pentester/spark-x-pentester-2.6-4b-merged.gguf</code> ×4 · <code>${gguf-models}/Qwen3.6-27B-MTP/current.gguf</code> ×4 · <code>${gguf-models}/Qwen3.8-Flash-Next-GSQ-RCO/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf</code> ×3 <span class="dim">+39</span></td><td>Weights file (GGUF) this entry serves.</td></tr><tr><td class="mono">--mmproj</td><td class="num" data-val="15">15</td><td class="num dim">19%</td><td class="mono small"><code>${gguf-models}/OrcaCyber-Nano-1.0/mmproj-OrcaCyber-Nano-1.0-AI-Defense-F16.gguf</code> ×2 · <code>${gguf-models}/ornith-1.5-35b-a3b/mmproj-F16.gguf</code> ×2 · <code>${gguf-models}/Qwen3.8-27B/mmproj-F16.gguf</code> ×2 · <code>${gguf-models}/Swift-Qwen3.8-27B/mmproj-Swift-Qwen3.8-27B-F16.gguf</code> ×2 <span class="dim">+7</span></td><td>Vision projector file - enables image input for this entry.</td></tr><tr><td class="mono">--diffusion-model</td><td class="num" data-val="5">5</td><td class="num dim">6%</td><td class="mono small"><code>${sd-diffusion}/Qwen-Image-2.1/current.safetensors</code> ×2 · <code>${sd-diffusion}/FLUX.1-dev/current.gguf</code> · <code>${sd-diffusion}/FLUX.2-dev/current.gguf</code> · <code>${sd-diffusion}/FLUX.2-klein-9B/current.gguf</code></td><td>Diffusion weights (FLUX / Qwen-Image backbone).</td></tr><tr><td class="mono">--vae</td><td class="num" data-val="5">5</td><td class="num dim">6%</td><td class="mono small"><code>${sd-vae}/flux2_ae.safetensors</code> ×2 · <code>${sd-vae}/qwen_image_2.1_vae.safetensors</code> ×2 · <code>${sd-vae}/flux1_ae.safetensors</code></td><td>VAE decoder weights.</td></tr><tr><td class="mono">-md</td><td class="num" data-val="5">5</td><td class="num dim">6%</td><td class="mono small"><code>${gguf-models}/Qwen3.8-Flash-Next-MTP/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf</code> ×3 · <code>${gguf-models}/gemma-4-31B-it/mtp-drafter.gguf</code> · <code>${gguf-models}/Muse-Glimmer-30B/dflash-kquant.gguf</code></td><td>Drafter weights for speculative decoding (MTP drafter GGUF, DFlash drafter, etc.).</td></tr><tr><td class="mono">--llm</td><td class="num" data-val="4">4</td><td class="num dim">5%</td><td class="mono small"><code>${sd-encoders}/Qwen3-VL-8B/current.gguf</code> ×2 · <code>${sd-encoders}/Mistral-Small-3.2-24B/current.gguf</code> · <code>${sd-encoders}/Qwen3-8B/current.gguf</code></td><td>LLM text encoder used by this image family (Qwen-Image uses a Qwen3 VL GGUF).</td></tr><tr><td class="mono">--model</td><td class="num" data-val="3">3</td><td class="num dim">4%</td><td class="mono small"><code>${hf-models}/MiniMax-H3</code> ×2 · <code>${edge0-models}/Edge0-145B-NVFP4</code></td><td>Weights/checkpoint this entry serves.</td></tr><tr><td class="mono">--device</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>cuda</code> ×2</td><td>GPU selection for the image server.</td></tr><tr><td class="mono">--output-dir</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>/opt/inference/work/h3-out</code> ×2</td><td>Where generated images are written.</td></tr><tr><td class="mono">--workflow</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>t2va</code> · <code>ref2va</code></td><td>Image workflow definition (comfy-style graph).</td></tr><tr><td class="mono">--backend</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>cuda</code></td><td>Engine/build-specific flag - see this engine build&#x27;s --help.</td></tr><tr><td class="mono">--clip_l</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>${sd-encoders}/FLUX.1/clip_l.safetensors</code></td><td>CLIP-L text encoder weights.</td></tr><tr><td class="mono">--context</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>65536</code></td><td>Engine/build-specific flag - see this engine build&#x27;s --help.</td></tr><tr><td class="mono">--language-model-only</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>_(flag)_</code></td><td>Skip loading the vision projector - text-only (the mmproj VRAM was traded for context).</td></tr><tr><td class="mono">--llm_vision</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>${sd-encoders}/Qwen3-VL-8B/mmproj-current.gguf</code></td><td>Vision projector for the LLM text encoder.</td></tr><tr><td class="mono">--no-drafts</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>_(flag)_</code></td><td>Engine/build-specific flag - see this engine build&#x27;s --help.</td></tr><tr><td class="mono">--no-update-check</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>_(flag)_</code></td><td>Engine/build-specific flag - see this engine build&#x27;s --help.</td></tr><tr><td class="mono">--override-kv</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>muse-glimmer.context_length=int:262144</code></td><td>Override a GGUF metadata key at load (here: the model&#x27;s declared context length).</td></tr><tr><td class="mono">--quantization</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>gptq</code></td><td>vLLM: weight quantization scheme (GPTQ INT4 g128 = the proven XPU recipe).</td></tr><tr><td class="mono">--t5xxl</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>${sd-encoders}/FLUX.1/t5xxl-current.gguf</code></td><td>T5-XXL text encoder weights.</td></tr></tbody></table></div>
+
+<h2 id="compute-and-offload">Compute &amp; offload</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">-ngl</td><td class="num" data-val="66">66</td><td class="num dim">81%</td><td class="mono small"><code>999</code> ×66</td><td>Layers offloaded to GPU; 999 = everything.</td></tr><tr><td class="mono">--flash-attn</td><td class="num" data-val="58">58</td><td class="num dim">72%</td><td class="mono small"><code>on</code> ×58</td><td>Flash-attention kernels on.</td></tr><tr><td class="mono">-ub</td><td class="num" data-val="38">38</td><td class="num dim">47%</td><td class="mono small"><code>2048</code> ×12 · <code>1024</code> ×10 · <code>256</code> ×6 · <code>128</code> ×5 <span class="dim">+2</span></td><td>Physical micro-batch per kernel - the tuned prefill lever (measured +13-18% prefill at 2048/512 on the heavy MoE entries, 2026-11).</td></tr><tr><td class="mono">-b</td><td class="num" data-val="34">34</td><td class="num dim">42%</td><td class="mono small"><code>4096</code> ×21 · <code>1024</code> ×6 · <code>512</code> ×5 · <code>16384</code> <span class="dim">+1</span></td><td>Logical batch size (prompt-processing chunk).</td></tr><tr><td class="mono">-lm</td><td class="num" data-val="7">7</td><td class="num dim">9%</td><td class="mono small"><code>mmap</code> ×7</td><td>Flash-Next trunk build flag (mmap-based weight loading variant) - build-specific, see that build&#x27;s --help.</td></tr><tr><td class="mono">-lzm</td><td class="num" data-val="7">7</td><td class="num dim">9%</td><td class="mono small"><code>on</code> ×7</td><td>Flash-Next trunk build flag (paired with -lm) - build-specific, see that build&#x27;s --help.</td></tr><tr><td class="mono">--n-cpu-moe</td><td class="num" data-val="4">4</td><td class="num dim">5%</td><td class="mono small"><code>26</code> ×2 · <code>46</code> · <code>12</code></td><td>Keep N MoE expert layers on CPU RAM - the VRAM-fit lever for oversized MoE models; costs host RAM and prefill speed.</td></tr></tbody></table></div>
+
+<h2 id="context-and-kv-cache">Context &amp; KV cache</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--cache-type-k</td><td class="num" data-val="66">66</td><td class="num dim">81%</td><td class="mono small"><code>f16</code> ×35 · <code>q8_0</code> ×31</td><td>KV cache dtype for K (f16/q8_0/q4_0) - the per-entry KV policy. Past ~100k tokens KV dtype is the decode bottleneck (measured 2026-09-08).</td></tr><tr><td class="mono">--cache-type-v</td><td class="num" data-val="66">66</td><td class="num dim">81%</td><td class="mono small"><code>f16</code> ×35 · <code>q8_0</code> ×31</td><td>KV cache dtype for V - same policy as --cache-type-k.</td></tr><tr><td class="mono">-c</td><td class="num" data-val="66">66</td><td class="num dim">81%</td><td class="mono small"><code>262144</code> ×24 · <code>131072</code> ×22 · <code>32768</code> ×4 · <code>102400</code> ×4 <span class="dim">+7</span></td><td>KV context window in tokens. Chosen by measured VRAM fit (see notes).</td></tr><tr><td class="mono">--gpu-memory-utilization</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>0.95</code> · <code>0.92</code></td><td>vLLM: fraction of VRAM the engine may claim (pre-allocates KV pool).</td></tr><tr><td class="mono">--kv-cache-dtype</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>auto</code> ×2</td><td>vLLM: KV dtype (auto = FP16; fp8 measured slower-or-equal on both axes on XPU).</td></tr><tr><td class="mono">--max-model-len</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>102400</code> · <code>262144</code></td><td>vLLM: max context length served.</td></tr><tr><td class="mono">--no-enable-prefix-caching</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>_(flag)_</code> ×2</td><td>vLLM: disable prefix caching (measured interacting with MTP on this build).</td></tr><tr><td class="mono">--max-num-seqs</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>8</code></td><td>vLLM: max concurrent sequences.</td></tr></tbody></table></div>
+
+<h2 id="chat,-tools-and-reasoning">Chat, tools &amp; reasoning</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--jinja</td><td class="num" data-val="63">63</td><td class="num dim">78%</td><td class="mono small"><code>_(flag)_</code> ×63</td><td>Use the model&#x27;s own Jinja chat template instead of a builtin.</td></tr><tr><td class="mono">--reasoning-format</td><td class="num" data-val="48">48</td><td class="num dim">59%</td><td class="mono small"><code>deepseek</code> ×48</td><td>How reasoning blocks are exposed to clients (e.g. deepseek-style &lt;think&gt; parsing).</td></tr><tr><td class="mono">--chat-template-kwargs</td><td class="num" data-val="24">24</td><td class="num dim">30%</td><td class="mono small"><code>&#x27;{&quot;preserve_thinking&quot;:true}&#x27;</code> ×20 · <code>&#x27;{&quot;enable_thinking&quot;:false}&#x27;</code> ×4</td><td>JSON kwargs passed to the chat template (deprecated flag form). Used here to force thinking off server-side.</td></tr><tr><td class="mono">--reasoning</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>on</code> ×2</td><td>Server-side thinking on/off switch.</td></tr><tr><td class="mono">--reasoning-effort</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>xhigh</code> · <code>high</code></td><td>Server-side default thinking effort (clients can override per request).</td></tr><tr><td class="mono">--chat-template-file</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>/opt/inference/llama.cpp-src/models/templates/poolside-Laguna-S-2.1.jinja</code></td><td>Custom Jinja chat template file, overriding the one embedded in the GGUF.</td></tr><tr><td class="mono">--enable-auto-tool-choice</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>_(flag)_</code></td><td>vLLM: allow tool-call parsing into structured tool_calls.</td></tr><tr><td class="mono">--reasoning-budget</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>8192</code></td><td>Max tokens the model may spend thinking before answering.</td></tr><tr><td class="mono">--reasoning-parser</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>qwen3</code></td><td>vLLM: reasoning block parser.</td></tr><tr><td class="mono">--tool-call-parser</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>qwen3_xml</code></td><td>vLLM: which tool-call format to parse (native qwen3_coder here - dodges the llama.cpp grammar limit).</td></tr></tbody></table></div>
+
+<h2 id="speculative-decoding">Speculative decoding</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--spec-type</td><td class="num" data-val="34">34</td><td class="num dim">40%</td><td class="mono small"><code>ngram-mod</code> ×13 · <code>draft-mtp,ngram-mod</code> ×11 · <code>draft-mtp</code> ×9 · <code>draft-dflash</code></td><td>Speculative decoding mode: draft (separate drafter), mtp (in-pack MTP heads), ngram-mod (n-gram drafting for verbatim-repetitive output).</td></tr><tr><td class="mono">--spec-draft-n-max</td><td class="num" data-val="21">21</td><td class="num dim">23%</td><td class="mono small"><code>3</code> ×9 · <code>2</code> ×6 · <code>4</code> ×3 · <code>5</code> ×2 <span class="dim">+1</span></td><td>Max tokens speculated per step.</td></tr><tr><td class="mono">--spec-draft-p-min</td><td class="num" data-val="6">6</td><td class="num dim">5%</td><td class="mono small"><code>0.3</code> ×3 · <code>0.5</code> ×3</td><td>Draft acceptance probability threshold - tunes acceptance vs wasted drafts.</td></tr><tr><td class="mono">--speculative-config</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>&#x27;{&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:4}&#x27;</code></td><td>vLLM: speculative decoding configuration (MTP).</td></tr></tbody></table></div>
+
+<h2 id="sampling-defaults">Sampling defaults</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--min-p</td><td class="num" data-val="65">65</td><td class="num dim">80%</td><td class="mono small"><code>0.0</code> ×63 · <code>0.01</code> ×2</td><td>Default min-p sampling.</td></tr><tr><td class="mono">--top-k</td><td class="num" data-val="57">57</td><td class="num dim">70%</td><td class="mono small"><code>20</code> ×35 · <code>0</code> ×13 · <code>64</code> ×5 · <code>50</code> ×4</td><td>Default top-k sampling.</td></tr><tr><td class="mono">--top-p</td><td class="num" data-val="16">16</td><td class="num dim">20%</td><td class="mono small"><code>0.95</code> ×10 · <code>0.9</code> ×4 · <code>1.0</code> ×2</td><td>Default top-p sampling.</td></tr><tr><td class="mono">--temp</td><td class="num" data-val="15">15</td><td class="num dim">19%</td><td class="mono small"><code>1.0</code> ×8 · <code>0.7</code> ×4 · <code>0.6</code> ×2 · <code>0</code></td><td>Default sampling temperature (client per-request values override).</td></tr><tr><td class="mono">--repeat-penalty</td><td class="num" data-val="3">3</td><td class="num dim">4%</td><td class="mono small"><code>1.05</code> ×2 · <code>1.15</code></td><td>Default repetition penalty. Abliterated entries loop without 1.1+ (model-card requirement).</td></tr><tr><td class="mono">--repeat-last-n</td><td class="num" data-val="1">1</td><td class="num dim">1%</td><td class="mono small"><code>512</code></td><td>Window (tokens) the repetition penalty looks back over.</td></tr></tbody></table></div>
+
+<h2 id="vision">Vision</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--image-min-tokens</td><td class="num" data-val="13">13</td><td class="num dim">16%</td><td class="mono small"><code>1024</code> ×13</td><td>Minimum tokens budgeted per image (vision quality floor).</td></tr></tbody></table></div>
+
+<h2 id="diffusion">Diffusion</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--cfg-scale</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>6.0</code> ×2</td><td>Classifier-free guidance scale.</td></tr><tr><td class="mono">--sampling-method</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>euler</code> ×2</td><td>Diffusion sampler.</td></tr></tbody></table></div>
+
+<h2 id="engine-specific">Engine-specific</h2>
+<div class="table-wrap"><table data-sortable>
+<thead><tr><th data-sortby data-type="text">Flag</th>
+<th class="num" data-sortby data-type="number">Entries</th><th class="num">of all</th>
+<th>Values used</th><th>What it does here</th></tr></thead>
+<tbody><tr><td class="mono">--dtype</td><td class="num" data-val="2">2</td><td class="num dim">2%</td><td class="mono small"><code>float16</code> · <code>auto</code></td><td>vLLM: activation/weights dtype at runtime.</td></tr></tbody></table></div>
+
+
+<div class="note acc">
+  <p>Flags move the numbers. <code>-ub</code> and <code>-b</code> move <code>pp</code>;
+  <code>--cache-type-k/v</code> and <code>-c</code> move <code>tg</code> at depth. Where a value was
+  chosen from a measurement, it is in that entry's notes.</p>
+</div>
+
+<p class="small dim">Gateway options (<code>ttl</code>, <code>checkEndpoint</code>,
+<code>pricing</code>) are on the <a href="/llm-playbooks/rigs/">rig pages</a>.</p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>

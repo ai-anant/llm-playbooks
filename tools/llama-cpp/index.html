@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llama.cpp · llm-playbooks</title>
+<meta name="description" content="C/C++ inference on ggml, one codebase across CUDA, Metal, SYCL and CPU.">
+<link rel="canonical" href="https://ai-anant.github.io/llm-playbooks/tools/llama-cpp/">
+<meta name="theme-color" content="#0a0c11">
+<meta property="og:title" content="llama.cpp · llm-playbooks">
+<meta property="og:description" content="C/C++ inference on ggml, one codebase across CUDA, Metal, SYCL and CPU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-anant.github.io/llm-playbooks/tools/llama-cpp/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c11'/%3E%3Cpath d='M7 21V11m6 10V8m6 13v-7m6 7V13' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/llm-playbooks/assets/site.e2deb5cf59.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/llm-playbooks/"><span class="dot"></span>llm-playbooks</a>
+    <nav class="site-nav" aria-label="Sections"><a href="/llm-playbooks/models/">Models</a><a href="/llm-playbooks/rigs/">Rigs</a><a href="/llm-playbooks/benchmarks/">Benchmarks</a><a href="/llm-playbooks/flags/">Flags</a><a href="/llm-playbooks/tools/" aria-current="page">Tools</a><a href="/llm-playbooks/improvements/">Upstream</a><a href="/llm-playbooks/method/">Method</a></nav>
+    <a class="gh-link" href="https://github.com/ai-anant/llm-playbooks" rel="noopener">github ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/llm-playbooks/tools/">stack</a><span>/</span>llama.cpp</nav>
+<header class="detail-head">
+  <h1>llama.cpp</h1>
+  <div class="sub">Engine · <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">source ↗</a> · <a href="https://github.com/ggml-org/llama.cpp/tree/master/docs" rel="noopener">docs ↗</a></div>
+</header>
+
+<div class="doc">
+  <div class="prose"><h2 id="what-it-is">What it is</h2>
+<p>C/C++ inference on ggml, weights in GGUF. One codebase covers CUDA, HIP, SYCL, Metal, Vulkan and
+CPU. <code>llama-server</code> speaks the OpenAI chat API, which is why engines can
+be swapped behind one gateway.</p>
+<h2 id="why-i-run-it">Why I run it</h2>
+<p>It is the engine under most of my cards: dense, MoE, vision, and the speculative entries that mix MTP
+heads with n-gram drafting. The flags I pass are on the <a href="/llm-playbooks/flags/">flag reference</a>.</p>
+<h2 id="traps">Traps</h2>
+<ul>
+<li>Q4_K_M is a starting point, not a policy. Q8_0 and BF16 are cheap quality if VRAM allows.</li>
+<li>Prefill and decode are separate problems. A flag that helps one can hurt the other, so I keep both
+  numbers on the card.</li>
+<li>KV dtype starts to matter past about 100k tokens. Below 30k it rarely does.</li>
+<li>Coverage is uneven. A kernel tuned for CUDA may be missing on SYCL, which is where most of my
+  upstream work came from.</li>
+</ul></div>
+  <aside class="doc-aside">
+    
+<div class="aside-block">
+  <div class="k">In this fleet</div>
+  <p class="small dim">66 of 81
+  entries, 3 rigs.</p>
+  <ul class="aside-list"><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/btl4-compact/">BTL-4 Compact 35B-A3B</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/gemma4-26b/">Gemma 4 26B-A4B</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/glm-4.7-flash/">GLM-4.7 Flash</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/laguna-s-2.1/">Laguna S 2.1</a><br><span class="dim">Arc B70</span></li><li><a href="/llm-playbooks/models/intel-arc-pro-b70-sycl/orcacyber-nano-1.0/">OrcaCyber Nano 1.0</a><br><span class="dim">Arc B70</span></li><li class="dim">+61 more</li></ul>
+</div>
+    <div class="aside-block">
+      <div class="k">Elsewhere</div>
+      <ul class="aside-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">source ↗</a></li><li><a href="https://github.com/ggml-org/llama.cpp/tree/master/docs" rel="noopener">docs ↗</a></li></ul>
+    </div>
+  </aside>
+</div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>Self-hosted inference notes: deployed configs, measured numbers, upstream fixes.</div>
+      <div class="mono" style="margin-top:.4rem">content CC0-1.0 · configs are the deployed files, hostnames rewritten</div>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/ai-anant/llm-playbooks" rel="noopener">repository</a> ·
+      <a href="https://github.com/ai-anant/llm-playbooks/tree/main/cards" rel="noopener">cards/</a> ·
+      <a href="https://github.com/anantshri/llm-playbooks" rel="noopener">upstream</a> ·
+      <a href="/llm-playbooks/method/">method</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/llm-playbooks/assets/app.cd9f79c024.js" defer></script>
+</body>
+</html>
