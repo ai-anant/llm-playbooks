@@ -24,6 +24,21 @@ Inside `build.py`, before anything is published:
 
 If it fails, it prints the page and the reason — fix the source, not the output.
 
+## Analytics
+
+Every page carries the Plausible snippet, inserted once in `site/templates/base.html` and asserted by
+the build (a page without `pa-sjpKwHVg4d1VODUkOil7t.js` fails the audit). Do not add a second copy per
+page, and do not strip it when trimming a template.
+
+```html
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+```
+
 ## Known traps
 
 - **Subpath.** Project sites serve from `/llm-playbooks/`. Every URL is built through `u()`, which

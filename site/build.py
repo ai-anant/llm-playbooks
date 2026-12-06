@@ -1054,6 +1054,8 @@ def audit(pages: list[dict]) -> None:
             problems.append(f"{p['path']}: {n_h1} h1 elements")
         if len(p["desc"]) < 40:
             problems.append(f"{p['path']}: description too short ({len(p['desc'])} chars)")
+        if "pa-sjpKwHVg4d1VODUkOil7t.js" not in h:
+            problems.append(f"{p['path']}: Plausible analytics tag missing")
         titles[p["title"]] += 1
     for t, n in titles.items():
         if n > 1:
@@ -1136,7 +1138,8 @@ def audit(pages: list[dict]) -> None:
             budget = 320
         else:
             budget = BUDGET.get(key, 260)
-        prose = re.sub(r"<table.*?</table>", " ", p["html"], flags=re.S)
+        prose = re.sub(r"<(script|style).*?</\1>", " ", p["html"], flags=re.S)
+        prose = re.sub(r"<table.*?</table>", " ", prose, flags=re.S)
         prose = re.sub(r"<pre.*?</pre>", " ", prose, flags=re.S)
         prose = re.sub(r"<details.*?</details>", " ", prose, flags=re.S)
         prose = re.sub(r"<[^>]+>", " ", prose)
@@ -1146,9 +1149,8 @@ def audit(pages: list[dict]) -> None:
 
     # 5. empty rendered bits that usually mean a parser miss
     for p in pages:
-        for marker in ("{{", "}}"):
-            if marker in p["html"]:
-                problems.append(f"{p['path']}: suspicious literal {marker!r}")
+        if re.search(r"\{\{[A-Za-z_]+\}\}", p["html"]):
+            problems.append(f"{p['path']}: unfilled template placeholder")
 
     for p in pages:
         if re.search(r">(None|nan|NaN)<", p["html"]):
